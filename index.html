@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tombola di Natale</title>
+<style>
+*{box-sizing:border-box}
+.pg{width:190mm;margin:0 auto;display:flex;flex-direction:column;gap:5mm;page-break-after:always;break-after:page}
+.pg:last-child{page-break-after:auto;break-after:auto}
+.pg.p4{gap:4mm}
+.st-rosso{--cc:#a8182a;--cn:#4a0b14;--cv:#fbeef0;--cf:#d99ba5}
+.st-celestino{--cc:#1f6f99;--cn:#0b3550;--cv:#eaf4f9;--cf:#9cc6dc}
+.st-grigio{--cc:#555;--cn:#222;--cv:#f0f0f0;--cf:#b5b5b5}
+.st-bn{--cc:#000;--cn:#000;--cv:#fff;--cf:#c4c4c4}
+.cd{width:190mm;height:84mm;border:.6mm solid var(--cc);border-radius:3mm;background:#fff;display:flex;flex-direction:column;overflow:hidden;font-family:Georgia,'Times New Roman',serif;color:var(--cn)}
+.p4 .cd{height:63mm}
+.cd-h{flex:none;height:12mm;display:flex;align-items:center;justify-content:space-between;padding:0 3mm}
+.p4 .cd-h{height:9.5mm}
+.cd-n{border:.5mm solid var(--cc);border-radius:2mm;padding:.3mm 2mm;font-size:4mm;font-style:italic}
+.cd-n b{font-size:6mm}
+.cd-t{font-family:'Segoe Script','Brush Script MT','Lucida Handwriting',cursive;font-size:6.5mm;color:var(--cc)}
+.cd-i{display:flex;gap:1.5mm}.cd-i svg{width:6mm;height:6mm;color:var(--cc)}
+.cd-g{flex:1;min-height:0;margin:0 3mm;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:.4mm;background:var(--cc);border:.4mm solid var(--cc)}
+.cd-g i{position:relative;min-height:0;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center;font-style:italic;font-weight:700;font-size:11mm;color:var(--cn)}
+.p4 .cd-g i{font-size:8.5mm}
+.cd-g i.v{background:var(--cv)}
+.cd-g i.v svg{position:absolute;left:10%;top:10%;width:80%;height:80%;color:var(--cf)}
+.cd-g i.x{background:#2e7d4f;color:#fff}
+.cd-f{flex:none;height:6mm;display:flex;justify-content:space-between;align-items:center;padding:0 3.2mm;font-size:2.8mm;color:#555;font-style:italic}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+html,body{margin:0;height:100%;overflow:hidden;font-family:Georgia,'Times New Roman',serif}
+body{display:flex;flex-direction:column;background:linear-gradient(160deg,var(--bg1),var(--bg2));color:#fff}
+body[data-tema=rosso]{--bg1:#6e0c19;--bg2:#a42b3d;--pan:#8f2433;--acc:#a8182a}
+body[data-tema=celeste]{--bg1:#1b5878;--bg2:#4f9bbd;--pan:#2b6f94;--acc:#1f6f99}
+body[data-tema=grigio]{--bg1:#394247;--bg2:#79848a;--pan:#566066;--acc:#444}
+header{flex:none;display:flex;align-items:center;gap:.6vw;padding:.7vh 1vw .5vh;flex-wrap:nowrap}
+@media(max-width:1500px){.tx{display:none}.logo{font-size:clamp(18px,3.4vh,34px)!important}header .b{padding:.7vh .6vw}#tb-vol{width:4vw}}
+.logo{white-space:nowrap;display:flex;align-items:center;gap:.6vw;margin-right:auto;font-family:'Segoe Script','Brush Script MT','Lucida Handwriting',cursive;font-size:clamp(20px,4.2vh,42px);color:#ffe9a8}
+.logo svg{width:1.1em;height:1.1em;color:#ffd54a}
+.b{border:0;border-radius:1.1vh;padding:.8vh 1vw;font:italic 700 clamp(12px,2vh,21px) Georgia,serif;background:#fff8ea;color:#7a0f1c;cursor:pointer;box-shadow:0 .4vh 0 rgba(0,0,0,.28);white-space:nowrap}
+.b:active{transform:translateY(.3vh);box-shadow:none}
+.b.on{background:linear-gradient(#ffe082,#f2b01e);color:#5a3300}
+.sf{display:flex;align-items:center;gap:.5vw;font-style:italic;color:#ffe9a8;font-size:clamp(12px,2vh,20px)}
+.sf i{width:3.4vh;height:3.4vh;border-radius:50%;cursor:pointer;border:.4vh solid transparent;box-shadow:0 0 0 1px rgba(255,255,255,.5)}
+.sf i.on{border-color:#ffd54a}
+.sf i:nth-of-type(1){background:#a42b3d}.sf i:nth-of-type(2){background:#4f9bbd}.sf i:nth-of-type(3){background:#79848a}
+#tb-vol{width:5vw;min-width:50px;accent-color:#ffd54a}
+.pill{font:italic 700 clamp(11px,1.7vh,17px) Georgia,serif;border-radius:1vh;padding:.7vh .8vw;background:rgba(0,0,0,.3)}
+.pill.ok{background:#1f7a46}.pill.ko{background:#c8283c}
+#luci{flex:none;height:2.4vh;display:flex;justify-content:space-around;align-items:flex-start;border-top:.25vh solid rgba(0,0,0,.35);margin:0 1vw}
+#luci i{width:1.2vh;height:1.6vh;border-radius:50% 50% 55% 55%;margin-top:.1vh;animation:tw 1.6s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35}}
+main{flex:1;min-height:0;display:flex;gap:1.2vw;padding:1vh 1.2vw 1.2vh}
+main[hidden]{display:none}
+.board{flex:1;min-width:0;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(9,1fr);gap:.9vh;border:.5vh solid #f5c542;border-radius:1.6vh;padding:1vh;background:var(--pan)}
+.c{display:flex;align-items:center;justify-content:center;background:#fff8ec;color:var(--acc);border-radius:.8vh;box-shadow:0 .4vh 0 #dcc89a;font:italic 700 clamp(14px,4.4vh,62px) Georgia,serif;cursor:pointer;user-select:none}
+.c.u{background:linear-gradient(#1f8a4c,#0e6a37);color:#fff;box-shadow:0 .4vh 0 #094a26}
+.c.last{box-shadow:0 0 2.6vh #ffd54a;outline:.5vh solid #ffd54a;transform:scale(1.07);z-index:1}
+.pn{flex:none;width:27vw;max-width:34vw;background:var(--pan);border-radius:1.6vh;padding:1.2vh;display:flex;flex-direction:column;align-items:center;gap:.9vh;overflow:hidden}
+#ball{width:min(86%,29vh);aspect-ratio:1;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#fff,#f6e6c2 70%,#e3cc98);border:.7vh solid #f5c542;box-shadow:0 1vh 2vh rgba(0,0,0,.35);font:italic 700 clamp(50px,15vh,180px) Georgia,serif;color:#a8182a;cursor:pointer}
+#ball.pop{animation:pop .5s}#ball.rotola{animation:rot .22s linear infinite}
+@keyframes pop{40%{transform:scale(1.12)}}@keyframes rot{50%{transform:rotate(4deg) scale(.97)}}
+.conta{font-style:italic;font-size:clamp(12px,1.9vh,20px);display:flex;align-items:center;gap:.6vw}
+.conta .b{padding:.4vh .7vw;font-size:clamp(11px,1.6vh,17px)}
+#estrai{width:100%;border:0;border-radius:2vh;padding:0;min-height:max(52px,9vh);font:italic 700 clamp(22px,4.6vh,54px) Georgia,serif;background:linear-gradient(#ffe082,#f2b01e);color:#6b3d00;box-shadow:0 .8vh 0 #b97a00,0 1.4vh 2vh rgba(0,0,0,.3);cursor:pointer}
+#estrai:active{transform:translateY(.6vh);box-shadow:0 .2vh 0 #b97a00}#estrai:disabled{opacity:.75}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:.8vh;width:100%}.r2 .b{width:100%;padding:.8vh .4vw}
+.tit{font-style:italic;color:#ffd98a;font-size:clamp(11px,1.7vh,18px);margin-top:.2vh}
+#prec{display:flex;gap:.4vw;flex-wrap:nowrap;justify-content:flex-start;flex:none;box-sizing:content-box;height:4.6vh;padding:.3vh .2vw;margin-bottom:1.8vh;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;width:100%}
+#prec .mini{flex:none}.pn>*{flex-shrink:0}.pn .tit{margin-top:.4vh}
+.mini{width:4vh;height:4vh;border-radius:50%;background:#fff8ec;border:.3vh solid #f5c542;color:#a8182a;display:flex;align-items:center;justify-content:center;font:italic 700 1.7vh Georgia,serif}
+#premi{display:grid;grid-template-columns:repeat(6,1fr);gap:.7vh;width:100%}
+#premi button{grid-column:span 2;background:transparent;border:.25vh solid #f5c542;color:#fff1c8;border-radius:1vh;padding:1vh 0;font:italic 700 clamp(12px,1.9vh,20px) Georgia,serif;cursor:pointer}
+#premi button:nth-child(n+4){grid-column:span 3}
+#premi button.dato{background:linear-gradient(#ffe082,#f2b01e);color:#5a3300}
+.car{flex:none;width:23vw;min-width:300px;background:#fff8ea;color:#7a0f1c;border-radius:1.6vh;padding:1.6vh;overflow:auto;display:flex;flex-direction:column;gap:.9vh}
+.car h2{margin:0;font-style:italic;font-size:clamp(18px,3vh,32px)}
+.car small{font-style:italic;color:#8a5a60}
+.car .t{font-weight:700;font-style:italic;font-size:clamp(13px,2vh,20px)}
+.rg{display:flex;gap:.6vw;flex-wrap:wrap}.rg .b{flex:1;border:.25vh solid #f5c542;box-shadow:none;background:#fff}
+.rg .b.on{background:#1f7a46;color:#fff;border-color:#1f7a46}
+.car select,.car input[type=number],.car input[type=text]{font:italic 600 clamp(13px,2vh,20px) Georgia,serif;padding:.8vh;border:.25vh solid #e0b9bf;border-radius:1vh;color:#7a0f1c;background:#fff;width:100%}
+.da{display:flex;align-items:center;gap:.5vw}.da input{width:7vw}
+#info,#av-i{background:#f0e6e3;border-radius:1vh;padding:1vh;font-style:italic;font-size:clamp(12px,1.8vh,18px)}
+#msg{min-height:2.2vh;font-style:italic;font-size:clamp(12px,1.8vh,18px)}#msg.ko{color:#c8283c;font-weight:700}
+.big{background:linear-gradient(#ffe082,#f2b01e);color:#5a3300;font-size:clamp(18px,3vh,32px);padding:1.4vh}
+.pv{flex:1;min-width:0;overflow:auto;background:rgba(0,0,0,.18);border-radius:1.6vh;padding:1.2vh}
+.pv p{margin:0 0 1vh;font-style:italic;color:#ffe9a8}
+#prev .pg{width:auto;margin:0;flex-direction:row;flex-wrap:wrap;gap:1.2vw;page-break-after:auto}
+#prev .cd{zoom:.62}
+#mod{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50}
+#mod[hidden]{display:none}
+.mb{background:#fff8ea;color:#7a0f1c;border-radius:2vh;padding:2vh;max-width:96vw;max-height:94vh;overflow:auto;display:flex;flex-direction:column;gap:1vh}
+.mb .cd{zoom:.7}
+#neve{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+header,main,#luci{position:relative;z-index:1}
+body.noneve #neve{display:none}
+#neve svg{position:absolute;top:-6vh;color:#fff;opacity:.8;animation:cade linear infinite}
+@keyframes cade{to{transform:translate(4vw,112vh) rotate(180deg)}}
+#stampa{display:none}
+@media print{html,body{height:auto;overflow:visible;background:#fff}body>*:not(#stampa){display:none!important}#stampa{display:block!important}@page{size:A4;margin:8mm}}
+
+.lt{display:flex;flex-direction:column;line-height:1.05}
+.lt small{position:relative;align-self:flex-start;margin-top:.3vh;padding-bottom:.5vh;font-family:'Segoe Script','Ink Free','Lucida Handwriting','Brush Script MT',cursive;font-style:italic;font-weight:700;font-size:.66em;letter-spacing:.07em;color:#ffb81c;transform:skewX(-10deg);transform-origin:left bottom;text-shadow:0 .2vh 0 rgba(0,0,0,.45),0 0 1.2vh rgba(255,184,28,.35);white-space:nowrap}
+.lt small::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.3vh;border-radius:1vh;background:linear-gradient(90deg,#ffb81c,rgba(255,184,28,0))}
+
+#tb-suoni{flex:0 0 auto;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gd{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:60}
+.gb{background:#fff8ea;color:#4a0b14;border-radius:2vh;padding:2vh 2.4vw;width:min(900px,94vw);max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:1vh;font-size:clamp(15px,2.2vh,22px);line-height:1.45}
+.gb h2{margin:0;font-style:italic;color:#a8182a;font-size:clamp(22px,3.6vh,38px)}
+.gb details{border:.25vh solid #e0b9bf;border-radius:1vh;padding:.8vh 1vw;background:#fff}.gb summary{cursor:pointer;font-weight:700;font-style:italic;color:#7a0f1c;font-size:1.1em}
+.gb p{margin:.7vh 0}.gb b{color:#a8182a} .gb{padding-top:0} .gx{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff8ea;padding:1vh 0;border-bottom:.25vh solid #e0b9bf} .gx .b{flex:none;font-size:clamp(14px,2.2vh,22px);padding:.8vh 1.2vw;white-space:nowrap}
+[hidden]{display:none!important}
+.tip{background:#fff;border:.25vh solid #f5c542;border-radius:1vh;padding:1vh;font-style:italic;font-size:clamp(12px,1.8vh,18px)}
+.md .b{flex:1;font-size:clamp(15px,2.4vh,26px);padding:1.2vh .6vw;border:.25vh solid #f5c542;box-shadow:none;background:#fff}
+.md .b.on,.rg .b.on{background:#1f7a46;color:#fff;border-color:#1f7a46}
+.car details{border:.25vh solid #e0b9bf;border-radius:1vh;padding:.8vh;display:flex;flex-direction:column;gap:.8vh}.car summary{cursor:pointer;font-weight:700;font-style:italic}
+.car label{display:flex;gap:.5vw;align-items:center;font-style:italic}.car input[type=text]{font:italic 600 clamp(13px,2vh,20px) Georgia,serif;padding:.8vh;border:.25vh solid #e0b9bf;border-radius:1vh;color:#7a0f1c;background:#fff;width:100%}
+#av-i.ko{color:#c8283c;font-weight:700}.tg{display:flex;gap:.3vw}.tg .b{padding:.4vh .6vw;font-size:clamp(11px,1.6vh,17px)}.tg .b.on{background:#ffe082;color:#5a3300}
+#err{position:fixed;left:1vw;right:1vw;bottom:1vh;z-index:99;background:#c8283c;color:#fff;border:.3vh solid #fff;border-radius:1vh;padding:1vh 1.4vw;font:700 clamp(13px,2vh,20px) Georgia,serif}
+#err[hidden]{display:none}
+#ver{position:fixed;left:1vw;bottom:.4vh;z-index:6;font:11px Georgia,serif;color:rgba(255,255,255,.55);pointer-events:none}
+
+.tg .b.off{opacity:.4;text-decoration:line-through;cursor:not-allowed}#r-voce{flex-wrap:wrap;justify-content:center}#r-voce .tg .b{font-size:clamp(14px,2.3vh,24px);padding:.7vh 1.1vw}
+/* ---- telefoni ---- */
+button,.b,.c{touch-action:manipulation}
+@media (max-width:760px) and (orientation:portrait){
+ html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+ header{flex-wrap:wrap;justify-content:center;gap:8px;padding:8px}
+ header .logo{width:100%;justify-content:center;margin:0;font-size:24px!important}
+ header .b{padding:8px 10px}#tb-vol{width:80px}
+ main{flex:none;flex-direction:column;gap:10px;padding:8px}
+ .pn{order:-1;width:auto;max-width:none;overflow:visible;padding:10px;gap:8px}
+ #ball{width:130px;font-size:64px}#estrai{min-height:64px;flex:none}
+ .board{flex:none;grid-template-rows:none;grid-auto-rows:34px;gap:3px;padding:5px}
+ .c{font-size:4.4vw;border-radius:5px}
+ .car{width:auto;min-width:0;overflow:visible}.pv{flex:none;overflow:auto}#prev .cd{zoom:.45}
+ .mb{padding:10px}.mb .cd{zoom:.46}.mb input[type=number]{width:70px!important}.mb .da{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+ #ver{position:static;text-align:center;padding-bottom:6px}
+
+}
+@media (min-width:761px) and (min-height:521px) and (max-height:900px){
+ #ball{width:min(86%,18vh);font-size:clamp(40px,9.5vh,110px);border-width:.5vh}#estrai{min-height:max(46px,7vh)}
+ .pn{overflow-y:auto;overflow-x:hidden;gap:.6vh}.conta{font-size:clamp(11px,1.7vh,18px)}
+}
+@media (min-width:761px) and (min-height:901px){
+ #ball{width:min(86%,23vh)}.pn{overflow-y:auto;overflow-x:hidden}
+}
+@media (max-height:520px) and (orientation:landscape){
+ header{gap:6px;padding:4px 8px}.logo{font-size:18px!important}
+ .pn{overflow-y:auto;gap:5px;padding:6px}
+ #ball{width:76px;font-size:38px;border-width:3px}
+ #estrai{min-height:42px;flex:none}.r2,#premi,.conta{flex:none}
+ #premi button{padding:3px 0}#prec,#t-prec{display:none!important}
+ .r2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.r2 .b{white-space:normal;min-width:0}
+ .car{min-width:260px}#ver{display:none}
+}
+</style></head><body data-tema="rosso">
+<svg id="defs" width="0" height="0" style="position:absolute"><defs>
+<g id="braccio" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M0 0V-44M0-14L-10-24M0-14L10-24M0-26L-13-38M0-26L13-38M0-37L-6-43M0-37L6-43"/></g>
+<symbol id="fiocco" viewBox="-50 -50 100 100"><use href="#braccio"/><use href="#braccio" transform="rotate(60)"/><use href="#braccio" transform="rotate(120)"/><use href="#braccio" transform="rotate(180)"/><use href="#braccio" transform="rotate(240)"/><use href="#braccio" transform="rotate(300)"/><polygon points="0,-7 6,-3.5 6,3.5 0,7 -6,3.5 -6,-3.5" fill="currentColor"/></symbol>
+<symbol id="albero" viewBox="0 0 40 50"><path d="M20 2L9 18h6L5 30h8L2 44h36L27 30h8L25 18h6z" fill="currentColor"/><rect x="17" y="44" width="6" height="5" fill="currentColor"/></symbol>
+</defs></svg>
+<div id="neve"></div>
+<header>
+ <div class="logo"><svg><use href="#albero"/></svg><div class="lt"><span>Tombola di Natale</span><small>Creata da Felice Sabbatini</small></div></div>
+ <button class="b on" id="b-tab" data-az="vista" data-v="tab">🎯 Tabellone</button>
+ <button class="b" id="b-car" data-az="vista" data-v="car">🖨️ Cartelle da stampare</button>
+ <span class="sf">Sfondo <i class="on" data-az="tema" data-v="rosso"></i><i data-az="tema" data-v="celeste"></i><i data-az="tema" data-v="grigio"></i></span>
+ <button class="b on" id="b-neve" data-az="neve">❄ Neve</button>
+ <button class="b on" id="b-audio" data-az="audio">🔊 Audio</button>
+ <input type="range" id="tb-vol" min="0" max="1" step="0.05" value="1" title="Volume">
+ <span class="pill" id="tb-suoni" title="Stato dei suoni">suoni: controllo…</span>
+ <button class="b on" id="b-guida" data-az="guida" title="Come si usa la tombola">❓<span class="tx"> Guida</span></button>
+ <button class="b" id="b-pieno" data-az="pieno" title="Schermo intero (F11)">⛶<span class="tx"> Schermo intero</span></button>
+</header>
+<div id="luci"></div>
+<main id="v-tab">
+ <div class="board" id="board"></div>
+ <div class="pn">
+  <div id="ball" title="Clic per riascoltare">—</div>
+  <div class="conta"><span id="conta"></span><button class="b" data-az="tbRiascolta">🔁 Riascolta</button></div>
+  <div class="conta" id="r-modo">Modalità <span class="tg" id="g-modo2"><button class="b" data-az="modo" data-v="n" title="Una sola tombola, senza numero di giro">Normale</button><button class="b" data-az="modo" data-v="g" title="Più partite con le stesse persone: ogni giro ha cartelle, numeri e premi propri">Più giri</button></span></div>
+  <div class="conta" id="r-voce">Voce <span class="tg"><button class="b" data-az="voce" data-v="u" title="Estrazione con la voce maschile">♂ Uomo</button><button class="b" data-az="voce" data-v="d" title="Estrazione con la voce femminile">♀ Donna</button><button class="b" data-az="voce" data-v="b" title="Estrazione con la voce di un bambino">🧒 Bambino</button></span></div>
+  <div class="conta" id="r-tg" hidden><b>Giro in corso:</b> <span class="tg" id="g-tg"><button class="b" data-az="giroT" data-v="1">1</button><button class="b" data-az="giroT" data-v="2">2</button><button class="b" data-az="giroT" data-v="3">3</button><button class="b" data-az="giroT" data-v="4">4</button><button class="b" data-az="giroT" data-v="5">5</button><button class="b" data-az="giroT" data-v="6">6</button></span></div>
+  <button id="estrai" data-az="estrai">ESTRAI!</button>
+  <div class="r2"><button class="b" data-az="annulla">↶ Annulla ultimo</button><button class="b" id="b-nuova" data-az="nuova">↻ Nuova partita</button></div>
+  <div class="tit" id="t-prec">Numeri precedenti</div><div id="prec"></div>
+  <div class="tit">Premi</div><div id="premi"></div>
+  <div class="r2"><button class="b" data-az="apriControlla">🔍 Controlla cartella</button><button class="b" id="b-mano" data-az="mano">✋ A mano</button></div>
+ </div>
+</main>
+<main id="v-car" hidden>
+ <div class="car">
+  <h2>🖨️ Stampa le cartelle</h2><small>1200 cartelle, tutte diverse, numerate da 1 a 1200.</small>
+  <div class="rg md" id="g-modo"><button class="b" data-az="modo" data-v="n">Normale</button><button class="b" id="b-giri" data-az="modo" data-v="g">Più giri</button></div>
+  <div class="tip" id="tip" hidden><b>Più giri</b>: per chi fa più partite di tombola con gli stessi giocatori, per esempio un insegnante con la sua classe. Ogni giro ha cartelle tutte diverse, il titolo riporta il numero del giro (Tombola di Natale n° 2) e nel tabellone ogni giro ha i suoi numeri e i suoi premi. <b>Normale</b>: una sola tombola, senza numero di giro.</div>
+  <div id="r-giro"><div class="t">Giro da stampare</div><div class="rg" id="g-giro"><button class="b" data-az="giroS" data-v="1">1</button><button class="b" data-az="giroS" data-v="2">2</button><button class="b" data-az="giroS" data-v="3">3</button><button class="b" data-az="giroS" data-v="4">4</button><button class="b" data-az="giroS" data-v="5">5</button><button class="b" data-az="giroS" data-v="6">6</button></div></div>
+  <div class="t">Quante per volta?</div>
+  <div class="rg" id="g-lotto"><button class="b" data-v="15">15</button><button class="b" data-v="30">30</button><button class="b" data-v="50">50</button><button class="b" data-v="100">100</button><button class="b" data-v="200">200</button><button class="b" data-v="1200">Tutte (1200)</button><button class="b" data-v="0">Da… a…</button></div>
+  <select id="sel"></select>
+  <div class="da">Da n° <input type="number" id="in-da" min="1" max="1200"> a n° <input type="number" id="in-a" min="1" max="1200"></div>
+  <div class="t">Stile delle cartelle</div>
+  <div class="rg" id="g-stile"><button class="b" data-v="rosso">🔴 Rosso</button><button class="b" data-v="celestino">🔵 Celestino</button><button class="b" data-v="grigio">⚪ Grigio</button><button class="b" data-v="bn">⚫ Bianco e nero</button></div>
+  <div class="t">Cartelle per foglio A4</div>
+  <div class="rg" id="g-pf"><button class="b" data-v="3">3 per foglio</button><button class="b" data-v="4">4 per foglio</button></div>
+  <div id="info"></div><div id="msg"></div>
+  <button class="b big" data-az="stampa">🖨️ Stampa</button>
+  <div class="rg"><button class="b" data-az="scarica">💾 Salva file stampabile</button><button class="b" data-az="verifica">✔ Verifica</button></div>
+  <details id="avanzate"><summary>⚙️ Opzioni avanzate</summary><small>Un file già pronto per una classe: tutti i giri, in ordine.</small>
+   <div class="t">Stile delle cartelle</div><div class="rg" id="g-stile2"><button class="b" data-v="rosso">🔴 Rosso</button><button class="b" data-v="celestino">🔵 Celestino</button><button class="b" data-v="grigio">⚪ Grigio</button><button class="b" data-v="bn">⚫ Bianco e nero</button></div>
+   <div class="t">Cartelle per foglio A4</div><div class="rg" id="g-pf2"><button class="b" data-v="3">3 per foglio</button><button class="b" data-v="4">4 per foglio</button></div>
+   <label>Nome classe <input type="text" id="av-c" placeholder="es. 4ª D"></label>
+   <label>Alunni <input type="number" id="av-a" min="1" max="1200"></label>
+   <label>Giri (1-6) <input type="number" id="av-g" min="1" max="6"></label>
+   <label>Cartelle di scorta per giro <input type="number" id="av-s" min="0" max="50"></label>
+   <label>Parti dalla cartella n° <input type="number" id="av-d" min="1" max="1200"></label>
+   <div id="av-i"></div>
+   <button class="b big" data-az="stampaAv">🖨️ Stampa tutto</button><button class="b" data-az="scaricaAv">💾 Salva file della classe</button>
+   </details>
+ </div>
+ <div class="pv"><p id="pv-t">Anteprima</p><div id="prev"></div></div>
+</main>
+<div id="mod" hidden><div class="mb"><b style="font-size:2.4vh;font-style:italic">🔍 Controlla una cartella</b>
+ <div class="da">Cartella n° <input type="number" id="in-chk" min="1" max="1200" value="1" style="width:9vw"> <span id="w-g" hidden>Giro <input type="number" id="in-chk-g" min="1" max="6" value="1" style="width:6vw"></span> <button class="b big" style="font-size:2vh;padding:1vh 1.4vw" data-az="controlla">Controlla</button> <button class="b" data-az="chiudiControlla">Chiudi</button></div>
+ <div id="chk-es" style="font-style:italic;font-weight:700;font-size:2.2vh"></div><div id="chk-c"></div></div></div>
+<div id="gd" hidden><div class="gb"><div class="gx"><h2>❓ Come si usa la Tombola</h2><button class="b big" data-az="chiudiGuida">✕ Chiudi guida</button></div>
+<details open><summary>🎯 Giocare: il tabellone</summary>
+<p><b>ESTRAI!</b> Premi il bottone giallo: la pallina gira, poi esce un numero e una voce lo dice ad alta voce. Il numero diventa verde sul tabellone.</p>
+<p><b>🔁 Riascolta</b> ripete l’ultimo numero. <b>↶ Annulla ultimo</b> toglie l’ultimo numero uscito, se ti sei sbagliato.</p>
+<p><b>Ambo, Terno, Quaterna, Cinquina, Tombola</b>: quando qualcuno vince un premio, premi il suo bottone e diventa giallo, così non ti dimentichi chi ha già vinto.</p>
+<p><b>🔍 Controlla cartella</b>: scrivi il numero scritto sulla cartella di chi dice di aver vinto, e l’app ti dice se è vero e che premio ha.</p>
+<p><b>✋ A mano</b>: se i numeri li estrai con il sacchetto vero, accendi questo bottone e tocca i numeri sul tabellone per segnarli.</p>
+<p><b>↻ Nuova partita</b> cancella i numeri per ricominciare. Ti chiede “Sicuro?”: premilo ancora per confermare.</p>
+<p><b>Dalla tastiera</b>: barra spaziatrice o Invio estraggono un numero, <b>F</b> (o F11) mette lo schermo intero, <b>Esc</b> chiude le finestre.</p>
+<p>Clicca la pallina o un numero già uscito sul tabellone per riascoltarlo. Sopra i premi, la riga Numeri precedenti mostra gli ultimi numeri usciti: scorrila di lato per vederli tutti.</p>
+<p>In alto puoi cambiare lo sfondo, spegnere la neve, spegnere l’audio, alzare o abbassare il volume e mettere lo schermo intero. Il bottone <b>❓ Guida</b> riapre queste pagine.</p></details>
+<details><summary>🖨️ Stampare le cartelle</summary>
+<p>Premi <b>🖨️ Cartelle da stampare</b> in alto. Ci sono 1200 cartelle, tutte diverse, numerate da 1 a 1200.</p>
+<p><b>Quante per volta?</b> Scegli un gruppo (15, 30, 50…) oppure <b>Da… a…</b> per scrivere tu da quale cartella a quale. Prima di stampare guarda l’<b>anteprima</b> a destra: è il primo foglio.</p>
+<p><b>Stile</b>: rosso, celestino, grigio oppure <b>bianco e nero</b>. Se la stampante è in bianco e nero scegli quest’ultimo!</p>
+<p><b>3 o 4 per foglio</b>: quante cartelle stanno su un foglio A4.</p>
+<p><b>🖨️ Stampa</b> manda tutto alla stampante. <b>💾 Salva file stampabile</b> crea un file da aprire e stampare più tardi. <b>✔ Verifica</b> controlla che non ci siano due cartelle uguali.</p></details>
+<details><summary>🔁 Normale o Più giri?</summary>
+<p><b>Normale</b>: si gioca una sola tombola. Se la usi a casa, scegli sempre questa.</p>
+<p><b>Più giri</b>: per chi fa più tombole di fila con le stesse persone, come un’insegnante con la sua classe. Ogni giro (da 1 a 6) ha cartelle diverse, e sulla cartella c’è scritto per esempio “Tombola di Natale n° 2”. Nel tabellone ogni giro ha i suoi numeri e i suoi premi: con i pulsanti <b>Giro in corso</b> passi da un giro all’altro senza perdere niente.</p>
+<p>Scegli la modalità con i pulsanti <b>Normale / Più giri</b>, nel tabellone o nel pannello delle cartelle: sono sempre uguali.</p></details>
+<details><summary>⚙️ Opzioni avanzate: il file per la classe</summary>
+<p>Sono nel pannello delle cartelle, in fondo: aprile con un clic. Servono a preparare <b>tutto in una volta</b> per una classe.</p>
+<p>Scrivi il <b>nome della classe</b>, quanti <b>alunni</b> ci sono, quanti <b>giri</b> fate e, se vuoi, quante cartelle <b>di scorta</b> (per quelle sbagliate o per un alunno in più). L’app calcola da sola quante cartelle e quanti fogli servono.</p>
+<p><b>Parti dalla cartella n°</b>: per la seconda classe scrivi il numero dopo l’ultima cartella della prima, così le due classi non hanno cartelle uguali.</p>
+<p>Scegli anche lo stile (bianco e nero!) e le cartelle per foglio. Poi premi <b>Stampa tutto</b> oppure <b>Salva file della classe</b>: il file ha già i giri in ordine, ognuno su fogli nuovi, e il suo nome contiene la classe. Il nome della classe si vede solo sullo schermo, mai sulle cartelle stampate.</p>
+</details>
+<details><summary>♂♀🧒 Voce Uomo, Donna o Bambino</summary><p>Sul tabellone, accanto a <b>Voce</b>, scegli <b>♂ Uomo</b>, <b>♀ Donna</b> o <b>🧒 Bambino</b>. Puoi cambiarla anche durante la partita: cambia solo la voce dei numeri che escono dopo, mentre numeri già estratti, premi e giri restano come sono. La pagina si ricarica da sola; se eri a schermo intero, riattivalo.</p><p>Se una voce è sbiadita e barrata, non è ancora pronta: i numeri continuano a essere letti con la voce che avevi scelto.</p></details><details><summary>🔊 Non si sente nulla?</summary><p>Guarda la scritta in alto (<b>90/90 suoni</b>): se è verde, i suoni sono pronti. Controlla che il bottone <b>🔊 Audio</b> sia acceso, il cursore del volume non sia a zero e il telefono non sia in modalità silenziosa.</p><p>Se la scritta è rossa, ricarica la pagina. Se in Chrome non parte l’estrazione o non senti niente, spesso la colpa è di un’estensione del browser: prova con una finestra in incognito (Ctrl+Maiusc+N).</p></details><button class="b big" data-az="chiudiGuida">Ho capito, chiudi</button></div></div>
+<div id="stampa"></div>
+<div id="err" hidden></div><div id="ver">versione 11/12 · v20 pubblica</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const CARTE_CSS="*{box-sizing:border-box}\n.pg{width:190mm;margin:0 auto;display:flex;flex-direction:column;gap:5mm;page-break-after:always;break-after:page}\n.pg:last-child{page-break-after:auto;break-after:auto}\n.pg.p4{gap:4mm}\n.st-rosso{--cc:#a8182a;--cn:#4a0b14;--cv:#fbeef0;--cf:#d99ba5}\n.st-celestino{--cc:#1f6f99;--cn:#0b3550;--cv:#eaf4f9;--cf:#9cc6dc}\n.st-grigio{--cc:#555;--cn:#222;--cv:#f0f0f0;--cf:#b5b5b5}\n.st-bn{--cc:#000;--cn:#000;--cv:#fff;--cf:#c4c4c4}\n.cd{width:190mm;height:84mm;border:.6mm solid var(--cc);border-radius:3mm;background:#fff;display:flex;flex-direction:column;overflow:hidden;font-family:Georgia,'Times New Roman',serif;color:var(--cn)}\n.p4 .cd{height:63mm}\n.cd-h{flex:none;height:12mm;display:flex;align-items:center;justify-content:space-between;padding:0 3mm}\n.p4 .cd-h{height:9.5mm}\n.cd-n{border:.5mm solid var(--cc);border-radius:2mm;padding:.3mm 2mm;font-size:4mm;font-style:italic}\n.cd-n b{font-size:6mm}\n.cd-t{font-family:'Segoe Script','Brush Script MT','Lucida Handwriting',cursive;font-size:6.5mm;color:var(--cc)}\n.cd-i{display:flex;gap:1.5mm}.cd-i svg{width:6mm;height:6mm;color:var(--cc)}\n.cd-g{flex:1;min-height:0;margin:0 3mm;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:.4mm;background:var(--cc);border:.4mm solid var(--cc)}\n.cd-g i{position:relative;min-height:0;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center;font-style:italic;font-weight:700;font-size:11mm;color:var(--cn)}\n.p4 .cd-g i{font-size:8.5mm}\n.cd-g i.v{background:var(--cv)}\n.cd-g i.v svg{position:absolute;left:10%;top:10%;width:80%;height:80%;color:var(--cf)}\n.cd-g i.x{background:#2e7d4f;color:#fff}\n.cd-f{flex:none;height:6mm;display:flex;justify-content:space-between;align-items:center;padding:0 3.2mm;font-size:2.8mm;color:#555;font-style:italic}\n@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}\n";
+let TBC={seme:null,serie:[],chiavi:new Set()};const TBCS={};
+  function tbMescola(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function tbRng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function tbHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+  // Una serie = 6 cartelle che insieme usano i numeri 1-90 una sola volta (come nella tombola vera).
+  function tbSerie(r){
+  const DIM=[9,10,10,10,10,10,10,10,11],COL=[0,1,2,3,4,5,6,7,8];
+  let k;
+  for(;;){
+  k=[];for(let i=0;i<6;i++)k.push(Array(9).fill(1));
+  const bud=[6,6,6,6,6,6];let ok=true;
+  for(const c of tbMescola(COL.slice(),r)){
+  for(let e=DIM[c]-6;e>0;e--){
+  const cand=[];
+  for(let i=0;i<6;i++)if(bud[i]>0&&k[i][c]<3)for(let w=0;w<bud[i];w++)cand.push(i);
+  if(!cand.length){ok=false;break;}
+  const i=cand[Math.floor(r()*cand.length)];k[i][c]++;bud[i]--;
+  }
+  if(!ok)break;
+  }
+  if(ok)break;
+  }
+  const m=[];
+  for(let i=0;i<6;i++){
+  for(;;){
+  const rem=[5,5,5],mm=Array(27).fill(0);let ok=true;
+  for(const c of tbMescola(COL.slice(),r)){
+  const rows=tbMescola([0,1,2],r).sort((x,y)=>rem[y]-rem[x]);
+  for(let q=0;q<k[i][c];q++){if(rem[rows[q]]<=0)ok=false;rem[rows[q]]--;mm[rows[q]*9+c]=1;}
+  }
+  if(ok&&rem.every(x=>x===0)){m.push(mm);break;}
+  }
+  }
+  const cards=[];for(let i=0;i<6;i++)cards.push(Array(27).fill(0));
+  for(let c=0;c<9;c++){
+  const lo=c===0?1:c*10,hi=c===8?90:c*10+9,nums=[];
+  for(let n=lo;n<=hi;n++)nums.push(n);
+  tbMescola(nums,r);
+  let p=0;
+  for(let i=0;i<6;i++){
+  const part=nums.slice(p,p+k[i][c]).sort((a,b)=>a-b);p+=k[i][c];
+  let q=0;for(let rw=0;rw<3;rw++)if(m[i][rw*9+c])cards[i][rw*9+c]=part[q++];
+  }
+  }
+  return cards;
+  }
+  // Genera (sempre uguali per lo stesso codice) le serie necessarie e controlla che nessuna cartella si ripeta.
+  function tbGenera(seme,tot){
+  TBC=TBCS[seme]||(TBCS[seme]={seme:seme,serie:[],chiavi:new Set()});
+  for(let s=TBC.serie.length;s*6<tot;s++){
+  for(let t=0;;t++){
+  const S=tbSerie(tbRng(tbHash(seme+'|'+s+'|'+t)));
+  const ch=S.map(c=>c.join(','));
+  if(ch.every(x=>!TBC.chiavi.has(x))){ch.forEach(x=>TBC.chiavi.add(x));TBC.serie.push(S);break;}
+  }
+  }
+  }
+  function tbControllo(tot){
+  const nSerie=Math.ceil(tot/6);let buone=0;
+  for(let s=0;s<nSerie;s++){
+  const t=[].concat(...TBC.serie[s]).filter(x=>x).sort((a,b)=>a-b);
+  if(t.length===90&&t.every((x,i)=>x===i+1))buone++;
+  }
+  return{diverse:TBC.chiavi.size,tot:nSerie*6,buone:buone,serie:nSerie};
+  }
+// ----- Suoni: tre voci nelle sottocartelle (1.wav ... 90.wav), percorso relativo -----
+const CARTELLE={u:'numeri',d:'numeri_donna',b:'numeri_bambino'},NOMIV={u:'Uomo',d:'Donna',b:'Bambino'};
+const VOCE=(()=>{try{const v=localStorage.getItem('tombolaVoce');return CARTELLE.hasOwnProperty(v)?v:'u';}catch(e){return 'u';}})();
+const VCART=CARTELLE[VOCE];
+const VOK={u:true,d:null,b:null}; /* true = pronta, false = non pronta, null = non ancora controllata */
+/* cambiare voce ricarica la pagina (la partita resta nel browser): cosi' le voci non si mescolano mai */
+function setVoce(v){if(v===VOCE||!CARTELLE.hasOwnProperty(v))return;
+ if(VOK[v]===false){mostraErrore('La voce '+NOMIV[v].toLowerCase()+' non è ancora pronta: resta la voce '+NOMIV[VOCE].toLowerCase()+'.');return;}
+ try{localStorage.setItem('tombolaVoce',v);}catch(e){mostraErrore('Il browser non mi lascia ricordare la voce scelta.');return;}location.reload();}
+function voceSegna(){document.querySelectorAll('[data-az=voce]').forEach(b=>{const v=b.dataset.v,no=VOK[v]===false;
+  b.classList.toggle('on',v===VOCE);b.classList.toggle('off',no);b.title=no?'Voce '+NOMIV[v].toLowerCase()+' non ancora pronta':'Legge i numeri con la voce: '+NOMIV[v];});}
+const TBA={cartella:VCART+'/',nomi:{},buf:{},raw:{},ctx:null,src:null,corrente:null,timer:null};
+const MA='';
+function tbPill(c,t){try{const p=$('tb-suoni');p.className='pill '+c;p.title=t;let s=t;
+ if(c==='ko'){const m=/Mancano[^:]*: ([\d, ]+)/.exec(t);if(m){const k=m[1].split(',').filter(x=>x.trim()).length;s='⚠️ Mancano '+k+' suoni';}else s=t.split(' · ')[0];}p.textContent=s;}catch(e){}}
+function tbCtx(){if(!TBA.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)TBA.ctx=new AC();}return TBA.ctx;}
+function tbSblocca(){try{const c=tbCtx();if(c&&c.state==='suspended')c.resume();}catch(e){}}
+function tbSonda(src){return new Promise(ok=>{const a=new Audio();let f=false;const e=v=>{if(!f){f=true;ok(v);}};
+a.addEventListener('loadedmetadata',()=>e(true));a.addEventListener('error',()=>e(false));
+setTimeout(()=>e(false),5000);a.preload='metadata';a.src=src;a.load();});}
+async function tbDecodifica(c,et){const x=tbCtx();if(!x){tbPill('ko','⚠️ Web Audio non disponibile');return;}
+  await Promise.all(c.map(async p=>{try{TBA.buf[p[0]]=await new Promise((r,j)=>{const q=x.decodeAudioData(p[1].slice(0),r,j);if(q&&q.catch)q.catch(j);});}catch(e){}}));
+  const m=[];for(let i=1;i<=90;i++)if(!TBA.buf[i])m.push(i);
+  if(m.length)tbPill('ko','⚠️ Mancano o illeggibili: '+m.join(', '));else tbPill('ok','🔊 90/90 suoni ('+et+')');}
+const SUONI_ONLINE=/^https?:$/.test(location.protocol);
+async function tbSuoniCarica(){
+  if(SUONI_ONLINE){await tbSuoniOnline();return;}
+  const manca=[];
+  await Promise.all(Array.from({length:90},(_,i)=>i+1).map(async n=>{
+    const src=TBA.cartella+n+'.wav';
+    if(await tbSonda(src))TBA.nomi[n]=src;else manca.push(n);}));
+  manca.sort((a,b)=>a-b);
+  if(manca.length===90)tbPill('ko','⚠️ Suoni non trovati');
+  else if(manca.length)tbPill('ko','⚠️ Mancano i suoni: '+manca.join(', '));
+  else tbPill('ok','🔊 90/90 suoni');
+}
+/* Online: i suoni vengono scaricati e suonati con Web Audio, che su telefono funziona anche dopo l'animazione */
+async function tbSuoniOnline(){const c=[];let k=1,fatti=0;for(let i=1;i<=90;i++)TBA.nomi[i]=TBA.cartella+i+'.wav';
+  const uno=async()=>{while(k<=90){const n=k++;try{const r=await fetch(TBA.nomi[n],{cache:'no-cache'});if(!r.ok)throw 0;const ab=await r.arrayBuffer();c.push([n,ab]);
+    const x=tbCtx();if(x){TBA.buf[n]=await new Promise((s,j)=>{const q=x.decodeAudioData(ab.slice(0),s,j);if(q&&q.catch)q.catch(j);});}}catch(e){delete TBA.nomi[n];}
+    tbPill('','⏳ suoni '+(++fatti)+'/90');}};
+  await Promise.all([uno(),uno(),uno(),uno(),uno(),uno()]);
+  await tbDecodifica(c,'online');}
+/* controlla se le altre voci hanno i file (1, 45 e 90): se no, il bottone si spegne */
+async function voceProbe(){
+  await Promise.all(['u','d','b'].filter(v=>v!==VOCE).map(async v=>{
+    const r=await Promise.all([1,45,90].map(n=>tbSonda(CARTELLE[v]+'/'+n+'.wav')));VOK[v]=r.every(Boolean);}));
+  VOK[VOCE]=true;voceSegna();}
+/* se la voce scelta e' incompleta: si torna alla voce Uomo, con un avviso (mai un numero sbagliato) */
+function voceControllo(){if(VOCE==='u')return;let k=0;
+  for(let i=1;i<=90;i++)if(TBA.buf[i]||(!SUONI_ONLINE&&TBA.nomi[i]))k++;
+  if(k>=90)return;
+  const msg='La voce '+NOMIV[VOCE].toLowerCase()+' non è ancora pronta: uso la voce uomo.';let ok=false;
+  try{localStorage.setItem('tombolaVoce','u');sessionStorage.setItem('tombolaAvviso',msg);ok=true;}catch(e){}
+  if(ok)location.reload();else mostraErrore(msg);}
+async function tbSuoniInit(){voceSegna();
+  try{const a=sessionStorage.getItem('tombolaAvviso');if(a){sessionStorage.removeItem('tombolaAvviso');mostraErrore(a);}}catch(e){}
+  await Promise.all([voceProbe(),tbSuoniCarica()]);voceControllo();}
+function tbFerma(){if(TBA.timer){clearTimeout(TBA.timer);TBA.timer=null;}
+  if(TBA.src){try{TBA.src.stop();}catch(e){}TBA.src=null;}
+  if(TBA.corrente){try{TBA.corrente.pause();}catch(e){}TBA.corrente=null;}}
+function tbSuona(n){tbFerma();if(!ST.audio)return;
+  TBA.timer=setTimeout(()=>{TBA.timer=null;try{tbParla(n);}catch(e){tbPill('ko','⚠️ Audio non riprodotto ('+e.message+')'+MA);}},120);}
+function tbParla(n){const v0=parseFloat($('tb-vol').value),v=isFinite(v0)?v0:1,b=TBA.buf[n],x=TBA.ctx;
+  if(b&&x){tbSblocca();const s=x.createBufferSource(),g=x.createGain();g.gain.value=v;s.buffer=b;s.connect(g);g.connect(x.destination);s.start(0);TBA.src=s;return;}
+  const src=TBA.nomi[n];if(!src){tbPill('ko','⚠️ Manca il suono del numero '+n+MA);return;}
+  const a=new Audio(src);a.volume=v;TBA.corrente=a;
+  a.onerror=()=>tbPill('ko','⚠️ File del numero '+n+' non leggibile'+MA);
+  const pr=a.play();if(pr&&pr.catch)pr.catch(e=>tbPill('ko','⚠️ Suono bloccato dal browser ('+e.name+')'+MA));
+  setTimeout(()=>{if(TBA.corrente===a&&!a.ended&&(a.paused||!(a.currentTime>0)))tbPill('ko','⚠️ Il browser non fa partire il suono'+MA);},900);}
+function tbRiascolta(){const e=ST.estratti;if(e.length)tbSuona(e[e.length-1]);}
+function mostraErrore(m){try{const e=$('err');e.textContent='⚠️ '+m;e.hidden=false;setTimeout(()=>{e.hidden=true;},9000);}catch(x){}}
+window.addEventListener('error',ev=>{if(ev.message)mostraErrore(ev.message);});
+window.addEventListener('unhandledrejection',ev=>mostraErrore(String((ev.reason&&ev.reason.message)||ev.reason)));
+
+const AUTORE='Felice Sabbatini',SEME='tombola-natale-2026',TOT=1200,CHIAVE='tombola2026';
+const PREMI=['Ambo','Terno','Quaterna','Cinquina','Tombola'];
+const ST={estratti:[],audio:true,neve:true,tema:'rosso',premi:{},stile:'rosso',pf:3,lotto:100,da:1,a:100,mano:false,modo:'n',gs:1,giro:1,giri:{},av:{classe:'',alu:25,giri:1,scorta:0,da:1}};
+function salva(){try{ST.giri[ST.giro]={e:ST.estratti,p:ST.premi};localStorage.setItem(CHIAVE,JSON.stringify(ST));}catch(e){}}
+function carica(){try{const o=JSON.parse(localStorage.getItem(CHIAVE)||'null');if(o)Object.keys(ST).forEach(k=>{if(k in o&&k!=='audio')ST[k]=o[k];});}catch(e){}
+ ST.mano=false;ST.audio=true;
+ if(!ST.giri||typeof ST.giri!=='object')ST.giri={};if(!(ST.giro>=1&&ST.giro<=6))ST.giro=1;if(!(ST.gs>=1&&ST.gs<=6))ST.gs=1;if(ST.modo!=='g')ST.modo='n';
+ if(ST.giri[ST.giro]&&Array.isArray(ST.giri[ST.giro].e)){ST.estratti=ST.giri[ST.giro].e;ST.premi=ST.giri[ST.giro].p;}
+ if(!Array.isArray(ST.estratti))ST.estratti=[];ST.estratti=ST.estratti.filter((n,i,v)=>Number.isInteger(n)&&n>=1&&n<=90&&v.indexOf(n)===i);
+ if(!ST.premi||typeof ST.premi!=='object')ST.premi={};}
+/* ---- cartelle ---- */
+const semeG=g=>g>1?SEME+'-g'+g:SEME,GS=()=>ST.modo==='g'?ST.gs:1,NUM=()=>ST.modo==='g';
+function carta(n,usc,g,num){g=g||1;const s=Math.floor((n-1)/6),c=TBCS[semeG(g)].serie[s][(n-1)%6];
+ let h='<section class="cd"><div class="cd-h"><span class="cd-n">N° <b>'+n+'</b></span><span class="cd-t">Tombola di Natale'+(num?' n° '+g:'')+'</span><span class="cd-i"><svg><use href="#albero"/></svg><svg><use href="#fiocco"/></svg></span></div><div class="cd-g">';
+ for(let i=0;i<27;i++)h+=c[i]?'<i'+(usc&&usc.indexOf(c[i])>=0?' class="x"':'')+'>'+c[i]+'</i>':'<i class="v"><svg><use href="#fiocco"/></svg></i>';
+ return h+'</div><div class="cd-f"><span>Serie '+(s+1)+' · '+((n-1)%6+1)+'/6</span><span>Creato da '+AUTORE+'</span></div></section>';}
+function pagine(da,a,g,num){let h='',k=ST.pf;for(let n=da;n<=a;n++){if((n-da)%k===0)h+='<div class="pg p'+k+' st-'+ST.stile+'">';h+=carta(n,null,g,num);if((n-da)%k===k-1||n===a)h+='</div>';}return h;}
+function genera(cb,g){g=g||1;const sm=semeG(g);TBC=TBCS[sm]||(TBCS[sm]={seme:sm,serie:[],chiavi:new Set()});if(TBC.serie.length*6>=TOT){cb();return;}$('msg').className='';$('msg').textContent='Preparo le cartelle…';setTimeout(()=>{tbGenera(sm,TOT);$('msg').textContent='';cb();},30);}
+function generaG(gs,cb){let i=0;(function nx(){if(i>=gs.length){cb();return;}genera(()=>{i++;nx();},gs[i]);})();}
+function leggi(){const da=parseInt($('in-da').value,10),a=parseInt($('in-a').value,10),m=$('msg');
+ if(!(da>=1&&a<=TOT&&da<=a)){m.className='ko';m.textContent='Controlla i numeri: da 1 a 1200, e il primo non deve superare l’ultimo.';return null;}m.className='';m.textContent='';return{da:da,a:a};}
+function ctrl(){
+ document.querySelectorAll('#g-lotto .b').forEach(b=>b.classList.toggle('on',+b.dataset.v===ST.lotto));
+ document.querySelectorAll('#g-stile .b,#g-stile2 .b').forEach(b=>b.classList.toggle('on',b.dataset.v===ST.stile));
+ document.querySelectorAll('#g-pf .b,#g-pf2 .b').forEach(b=>b.classList.toggle('on',+b.dataset.v===ST.pf));
+ const sel=$('sel');let o='';
+ if(ST.lotto){const n=ST.lotto;for(let k=1;k*n-n<TOT;k++)o+='<option value="'+k+'">Batteria '+k+' · cartelle '+((k-1)*n+1)+'–'+Math.min(TOT,k*n)+'</option>';sel.innerHTML=o;sel.style.display='';sel.value=Math.floor((ST.da-1)/n)+1;}else sel.style.display='none';
+ $('in-da').value=ST.da;$('in-a').value=ST.a;
+ const q=ST.a-ST.da+1;$('info').textContent=(q>0?q:0)+' cartelle (dalla '+ST.da+' alla '+ST.a+') · '+(q>0?Math.ceil(q/ST.pf):0)+' fogli A4';
+ gGiri();av();salva();anteprima();}
+function anteprima(){if(!(ST.da>=1&&ST.a<=TOT&&ST.da<=ST.a))return;const f=Math.min(ST.a,ST.da+ST.pf-1),g=GS();genera(()=>{$('prev').innerHTML=pagine(ST.da,f,g,NUM());$('pv-t').textContent='Anteprima: il primo foglio ('+(f-ST.da+1)+(f>ST.da?' cartelle':' cartella')+')'+(NUM()?' del giro '+g:'')+' dell’intervallo';},g);}
+function stampa(){const p=leggi();if(!p)return;const g=GS();genera(()=>{$('stampa').innerHTML=pagine(p.da,p.a,g,NUM());setTimeout(()=>window.print(),200);},g);}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function salvaDoc(doc,nome){const b=new Blob([doc],{type:'text/html'}),l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=nome;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(l.href),4000);
+ $('msg').className='';$('msg').textContent='File salvato: aprilo e stampa dal browser.';}
+const docu=(t,rif,corpo)=>'<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>'+esc(t)+'</title><style>'+CARTE_CSS+'@page{size:A4;margin:8mm}body{margin:0}.rif{font:15px Georgia,serif;background:#eee;padding:8px 12px;margin-bottom:8px}@media print{.rif{display:none}}</style></head><body>'+(rif?'<div class="rif">'+rif+'</div>':'')+$('defs').outerHTML+corpo+'</body></html>';
+function scarica(){const p=leggi();if(!p)return;const g=GS();genera(()=>{salvaDoc(docu('Cartelle Tombola '+p.da+'-'+p.a,'',pagine(p.da,p.a,g,NUM())),'Cartelle_Tombola'+(NUM()?'_giro'+g:'')+'_'+p.da+'-'+p.a+'.html');},g);}
+function verifica(){generaG([1,2,3,4,5,6],()=>{const all=new Set();let tot=0,buone=0,ns=0;
+ for(let g=1;g<=6;g++)TBCS[semeG(g)].serie.forEach(sr=>{ns++;sr.forEach(c=>{all.add(c.join(','));tot++;});const t=[].concat(...sr).filter(x=>x).sort((a,b)=>a-b);if(t.length===90&&t.every((x,i)=>x===i+1))buone++;});
+ const m=$('msg'),ok=all.size===tot&&buone===ns;m.className=ok?'':'ko';m.textContent=(ok?'✔ ':'⚠️ ')+all.size+' cartelle su '+tot+' tutte diverse (6 giri × 1200) · '+buone+'/'+ns+' serie complete (numeri 1–90 una volta per serie).';});}
+/* ---- opzioni avanzate: file per classe ---- */
+function av(){const v=id=>$(id).value,A={classe:v('av-c').trim(),alu:parseInt(v('av-a'),10),giri:parseInt(v('av-g'),10),scorta:parseInt(v('av-s'),10)||0,da:parseInt(v('av-d'),10)||1},i=$('av-i');ST.av=A;
+ if(!(A.alu>=1&&A.giri>=1&&A.giri<=6&&A.scorta>=0&&A.da>=1)){i.className='ko';i.textContent='Inserisci gli alunni (almeno 1) e i giri (da 1 a 6).';return null;}
+ A.q=A.alu+A.scorta;if(A.da+A.q-1>TOT){i.className='ko';i.textContent='Si superano le 1200 cartelle per giro: riduci gli alunni o parti da un numero più basso.';return null;}
+ i.className='';i.textContent=(A.classe?A.classe+': ':'')+A.alu+' alunni'+(A.scorta?' + '+A.scorta+' di scorta':'')+', '+A.giri+(A.giri>1?' giri':' giro')+' → '+A.q+' cartelle per giro (n° '+A.da+'–'+(A.da+A.q-1)+'), '+A.q*A.giri+' in tutto, '+A.giri*Math.ceil(A.q/ST.pf)+' fogli A4 · '+({rosso:'rosso',celestino:'celestino',grigio:'grigio',bn:'bianco e nero'}[ST.stile]||'')+'.';return A;}
+function avInit(){const A=ST.av||{};$('av-c').value=A.classe||'';$('av-a').value=A.alu||25;$('av-g').value=A.giri||1;$('av-s').value=A.scorta||0;$('av-d').value=A.da||1;['av-c','av-a','av-g','av-s','av-d'].forEach(id=>$(id).addEventListener('input',av));av();}
+const avGiri=a=>Array.from({length:a.giri},(_,i)=>i+1);
+function avHtml(a){let h='';for(let g=1;g<=a.giri;g++)h+=pagine(a.da,a.da+a.q-1,g,a.giri>1);return h;}
+function stampaAv(){const a=av();if(!a)return;if(a.giri>1)setModo('g');generaG(avGiri(a),()=>{$('stampa').innerHTML=avHtml(a);const t=document.title;if(a.classe)document.title=a.classe;setTimeout(()=>{window.print();document.title=t;},200);});}
+function scaricaAv(){const a=av();if(!a)return;if(a.giri>1)setModo('g');generaG(avGiri(a),()=>{const t=a.classe||'Tombola',r=avGiri(a).map(g=>'Giro '+g+': cartelle '+a.da+'–'+(a.da+a.q-1)).join(' · ');
+ salvaDoc(docu(t,'<b>'+esc(t)+'</b> · '+a.alu+' alunni'+(a.scorta?' + '+a.scorta+' di scorta':'')+' · '+a.giri+(a.giri>1?' giri':' giro')+'<br>'+r+' · '+a.giri*Math.ceil(a.q/ST.pf)+' fogli A4 · '+({rosso:'rosso',celestino:'celestino',grigio:'grigio',bn:'bianco e nero'}[ST.stile]||''),avHtml(a)),'Tombola_'+t.replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,'_')+'_'+a.giri+(a.giri>1?'giri':'giro')+'_'+a.alu+'alunni.html');});}
+/* ---- modalità e giri ---- */
+function gGiri(){const g=ST.modo==='g';document.querySelectorAll('#g-modo .b,#g-modo2 .b').forEach(b=>b.classList.toggle('on',b.dataset.v===ST.modo));$('r-giro').hidden=!g;$('r-tg').hidden=!g;
+ document.querySelectorAll('#g-giro .b').forEach(b=>b.classList.toggle('on',+b.dataset.v===ST.gs));document.querySelectorAll('#g-tg .b').forEach(b=>b.classList.toggle('on',+b.dataset.v===ST.giro));}
+function cambiaGiro(g){if(anim||g===ST.giro)return;ST.giri[ST.giro]={e:ST.estratti,p:ST.premi};ST.giro=g;const x=ST.giri[g]||{e:[],p:{}};ST.estratti=x.e;ST.premi=x.p;tbFerma();salva();aggiorna();}
+function setModo(m){if(m==='n'&&anim)return;ST.modo=m;if(m==='n')cambiaGiro(1);ctrl();aggiorna();}
+/* ---- controlla cartella ---- */
+function apriControlla(){$('w-g').hidden=!NUM();$('in-chk-g').value=ST.giro;$('mod').hidden=false;controlla();}
+function chiudiControlla(){$('mod').hidden=true;}
+function controlla(){const n=parseInt($('in-chk').value,10),g=NUM()?parseInt($('in-chk-g').value,10):1;
+ if(!(n>=1&&n<=TOT)){$('chk-es').textContent='Inserisci un numero da 1 a 1200.';$('chk-c').innerHTML='';return;}
+ if(!(g>=1&&g<=6)){$('chk-es').textContent='Il giro va da 1 a 6.';$('chk-c').innerHTML='';return;}
+ genera(()=>{const c=TBCS[semeG(g)].serie[Math.floor((n-1)/6)][(n-1)%6],E=g===ST.giro?ST.estratti:((ST.giri[g]&&ST.giri[g].e)||[]);let best=0,tot=0;
+  for(let r=0;r<3;r++){let k=0;for(let i=0;i<9;i++){const v=c[r*9+i];if(v&&E.indexOf(v)>=0)k++;}tot+=k;if(k>best)best=k;}
+  const nomi={2:'Ambo',3:'Terno',4:'Quaterna',5:'Cinquina'};
+  $('chk-es').textContent=(NUM()?'Giro '+g+' · ':'')+(tot===15?'🎉 TOMBOLA!':(best>=2?'Miglior riga: '+nomi[best]+' · ':'Nessun premio per ora · ')+tot+'/15 numeri usciti');
+  $('chk-c').innerHTML='<div class="pg p3 st-'+ST.stile+'" style="width:auto;margin:0">'+carta(n,E,g,NUM())+'</div>';},g);}
+/* ---- tabellone ---- */
+let celle=[],anim=false,timer=null,confN=null;
+function costruisci(){let h='';for(let i=1;i<=90;i++)h+='<div class="c" data-n="'+i+'">'+i+'</div>';const b=$('board');b.innerHTML=h;celle=[null].concat(Array.from(b.children));
+ b.onclick=e=>{const n=+e.target.dataset.n;if(n)cella(n);};
+ $('premi').innerHTML=PREMI.map(p=>'<button data-p="'+p+'">'+p+'</button>').join('');
+ $('premi').onclick=e=>{const p=e.target.dataset.p;if(!p)return;ST.premi[p]=!ST.premi[p];salva();aggiorna();};
+ $('ball').onclick=tbRiascolta;}
+function cella(n){const i=ST.estratti.indexOf(n);if(ST.mano){if(i>=0)ST.estratti.splice(i,1);else{ST.estratti.push(n);tbSuona(n);}salva();aggiorna();}else if(i>=0)tbSuona(n);}
+function rimasti(){const r=[];for(let i=1;i<=90;i++)if(ST.estratti.indexOf(i)<0)r.push(i);return r;}
+function aggiorna(pop){const ult=ST.estratti[ST.estratti.length-1],set=new Set(ST.estratti),ball=$('ball');
+ for(let i=1;i<=90;i++){celle[i].classList.toggle('u',set.has(i));celle[i].classList.toggle('last',i===ult);}
+ if(!anim)ball.textContent=ult||'—';
+ if(pop){ball.classList.remove('pop');void ball.offsetWidth;ball.classList.add('pop');}
+ $('conta').textContent=(NUM()?'GIRO '+ST.giro+' · ':'')+ST.estratti.length+' estratti · '+(90-ST.estratti.length)+' restano';
+ const pr=ST.estratti.slice(-16,-1).reverse();$('prec').innerHTML=pr.map(n=>'<span class="mini">'+n+'</span>').join('');
+ $('t-prec').style.display=pr.length?'':'none';
+ document.querySelectorAll('#premi button').forEach(b=>b.classList.toggle('dato',!!ST.premi[b.dataset.p]));
+ $('b-mano').classList.toggle('on',ST.mano);gGiri();}
+function stato(t){try{$('ver').textContent='versione 11/12 · v20 pubblica · '+t;}catch(e){}}
+let blocco=false;
+function estrai(){stato('clic ricevuto');if(blocco)return;const r=rimasti();if(!r.length){$('conta').textContent='Sono usciti tutti i 90 numeri!';return;}
+ tbFerma();let k=Math.floor(Math.random()*r.length);if(!(k>=0&&k<r.length))k=0;const n=r[k],ball=$('ball');
+ blocco=true;anim=true;let rv=false,tk=0;ST.estratti.push(n);salva();ball.classList.add('rotola');
+ const rivela=()=>{if(rv)return;rv=true;if(timer){clearInterval(timer);timer=null;}anim=false;ball.classList.remove('rotola');
+  try{aggiorna(true);}catch(e){mostraErrore(e.message);}stato('estratto '+n);tbSuona(n);};
+ timer=setInterval(()=>{try{ball.textContent=r[Math.floor(Math.random()*r.length)]||'';}catch(e){}if(++tk>=14)rivela();},70);
+ setTimeout(rivela,1150);setTimeout(()=>{blocco=false;},1300);}
+function annulla(){if(anim)return;tbFerma();ST.estratti.pop();salva();aggiorna();}
+function nuova(){const b=$('b-nuova');if(confN){clearTimeout(confN);confN=null;b.textContent='↻ Nuova partita';tbFerma();ST.estratti=[];ST.premi={};salva();aggiorna();return;}
+ b.textContent='Sicuro? Clic ancora';confN=setTimeout(()=>{confN=null;b.textContent='↻ Nuova partita';},3000);}
+function mano(){ST.mano=!ST.mano;aggiorna();}
+/* ---- comandi ---- */
+function vista(v){$('v-tab').hidden=v!=='tab';$('v-car').hidden=v!=='car';$('b-tab').classList.toggle('on',v==='tab');$('b-car').classList.toggle('on',v==='car');if(v==='car')ctrl();}
+function tema(t){ST.tema=t;document.body.dataset.tema=t;document.querySelectorAll('.sf i').forEach((e,i)=>e.classList.toggle('on',['rosso','celeste','grigio'][i]===t));salva();}
+function neve(){ST.neve=!ST.neve;document.body.classList.toggle('noneve',!ST.neve);$('b-neve').classList.toggle('on',ST.neve);salva();}
+function audio(){ST.audio=!ST.audio;if(!ST.audio)tbFerma();$('b-audio').classList.toggle('on',ST.audio);salva();}
+function pieno(){if(document.fullscreenElement){document.exitFullscreen();}else{const e=document.documentElement;(e.requestFullscreen?e.requestFullscreen({navigationUI:'hide'}):Promise.reject()).catch(()=>{});}}
+document.addEventListener('fullscreenchange',()=>{$('b-pieno').innerHTML=document.fullscreenElement?'⮌<span class="tx"> Esci</span>':'⛶<span class="tx"> Schermo intero</span>';});
+document.addEventListener('keydown',e=>{const tag=(e.target.tagName||'').toLowerCase(),scrive=tag==='input'||tag==='select';
+ if(e.key==='F11'){e.preventDefault();pieno();return;}
+ if(e.key==='Escape'){$('gd').hidden=true;$('mod').hidden=true;return;}
+ if(scrive)return;
+ 
+ if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey){pieno();}
+ else if((e.code==='Space'||e.key==='Enter')&&tag!=='button'&&!$('v-tab').hidden&&$('mod').hidden&&$('gd').hidden){e.preventDefault();estrai();}});
+document.querySelectorAll('#g-lotto .b').forEach(b=>b.onclick=()=>{const n=+b.dataset.v;ST.lotto=n;if(n){ST.da=1;ST.a=Math.min(TOT,n);}ctrl();});
+document.querySelectorAll('#g-stile .b,#g-stile2 .b').forEach(b=>b.onclick=()=>{ST.stile=b.dataset.v;ctrl();});
+document.querySelectorAll('#g-pf .b,#g-pf2 .b').forEach(b=>b.onclick=()=>{ST.pf=+b.dataset.v;ctrl();});
+$('sel').onchange=()=>{const n=ST.lotto,k=+$('sel').value;ST.da=(k-1)*n+1;ST.a=Math.min(TOT,k*n);ctrl();};
+['in-da','in-a'].forEach(id=>$(id).onchange=()=>{ST.lotto=0;ST.da=parseInt($('in-da').value,10)||1;ST.a=parseInt($('in-a').value,10)||1;ctrl();});
+/* ---- azioni dei pulsanti (nessun gestore inline: funziona anche dove il browser o un'estensione li blocca) ---- */
+const AZ={vista:e=>vista(e.dataset.v),tema:e=>tema(e.dataset.v),neve:neve,audio:audio,pieno:pieno,tbRiascolta:tbRiascolta,estrai:estrai,annulla:annulla,nuova:nuova,apriControlla:apriControlla,mano:mano,stampa:stampa,scarica:scarica,verifica:verifica,controlla:controlla,chiudiControlla:chiudiControlla,guida:()=>{$('gd').hidden=false;},chiudiGuida:()=>{$('gd').hidden=true;},voce:e=>setVoce(e.dataset.v),modo:e=>setModo(e.dataset.v),giroS:e=>{ST.gs=+e.dataset.v;ctrl();},giroT:e=>cambiaGiro(+e.dataset.v),stampaAv:stampaAv,scaricaAv:scaricaAv};
+function esegui(t){const f=AZ[t.dataset.az];if(f){try{f(t);}catch(e){mostraErrore(e.message);}}}
+['pointerdown','click'].forEach(tp=>window.addEventListener(tp,ev=>{tbSblocca();const t=ev.target&&ev.target.closest&&ev.target.closest('[data-az]');if(!t)return;
+ if(tp==='pointerdown'){if(ev.button>0||ev.pointerType!=='mouse')return;t.dataset.pd='1';setTimeout(()=>{delete t.dataset.pd;},600);esegui(t);}else if(t.dataset.pd){delete t.dataset.pd;}else esegui(t);},true));
+/* ---- avvio: ogni passo è protetto, così un problema non blocca gli altri ---- */
+function passo(nome,f){try{f();}catch(e){mostraErrore(nome+': '+e.message);}}
+passo('luci e neve',()=>{const col=['#ff4d5e','#ffd54a','#4cd37b','#5bb8ff','#ff9a3c'];let h='';
+ for(let i=0;i<46;i++)h+='<i style="background:'+col[i%5]+';box-shadow:0 0 1vh '+col[i%5]+';animation-delay:'+((i%5)*.3)+'s"></i>';$('luci').innerHTML=h;
+ let f='';for(let i=0;i<34;i++){const z=1.6+Math.random()*2.6;f+='<svg style="left:'+(Math.random()*100)+'vw;width:'+z+'vh;height:'+z+'vh;animation-duration:'+(9+Math.random()*12)+'s;animation-delay:-'+(Math.random()*20)+'s"><use href="#fiocco"/></svg>';}$('neve').innerHTML=f;});
+passo('stato salvato',carica);
+passo('tabellone',costruisci);
+passo('aspetto',()=>{tema(ST.tema);document.body.classList.toggle('noneve',!ST.neve);$('b-neve').classList.toggle('on',ST.neve);$('b-audio').classList.toggle('on',ST.audio);});
+passo('numeri',aggiorna);
+passo('suoni',tbSuoniInit);
+passo('avanzate',avInit);
+passo('guida',()=>{const b=$('b-giri'),t=$('tip'),m=()=>{t.hidden=false;},h=()=>{t.hidden=true;};b.addEventListener('mouseenter',m);b.addEventListener('mouseleave',h);b.addEventListener('focus',m);b.addEventListener('blur',h);});
+stato('avvio ok');
+
+</script></body></html>
