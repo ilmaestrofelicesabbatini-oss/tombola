@@ -31,8 +31,8 @@ body{display:flex;flex-direction:column;background:linear-gradient(160deg,var(--
 body[data-tema=rosso]{--bg1:#6e0c19;--bg2:#a42b3d;--pan:#8f2433;--acc:#a8182a}
 body[data-tema=celeste]{--bg1:#1b5878;--bg2:#4f9bbd;--pan:#2b6f94;--acc:#1f6f99}
 body[data-tema=grigio]{--bg1:#394247;--bg2:#79848a;--pan:#566066;--acc:#444}
-header{flex:none;display:flex;align-items:center;gap:.6vw;padding:.7vh 1vw .5vh;flex-wrap:nowrap}
-@media(max-width:1500px){.tx{display:none}.logo{font-size:clamp(18px,3.4vh,34px)!important}header .b{padding:.7vh .6vw}#tb-vol{width:4vw}}
+header{flex:none;display:flex;align-items:center;gap:.6vw;row-gap:.5vh;padding:.7vh 1vw .5vh;flex-wrap:wrap}
+@media(max-width:1700px){.tx{display:none}.logo{font-size:clamp(18px,3.4vh,34px)!important}header .b{padding:.7vh .6vw}#tb-vol{width:4vw}}
 .logo{white-space:nowrap;display:flex;align-items:center;gap:.6vw;margin-right:auto;font-family:'Segoe Script','Brush Script MT','Lucida Handwriting',cursive;font-size:clamp(20px,4.2vh,42px);color:#ffe9a8}
 .logo svg{width:1.1em;height:1.1em;color:#ffd54a}
 .b{border:0;border-radius:1.1vh;padding:.8vh 1vw;font:italic 700 clamp(12px,2vh,21px) Georgia,serif;background:#fff8ea;color:#7a0f1c;cursor:pointer;box-shadow:0 .4vh 0 rgba(0,0,0,.28);white-space:nowrap}
@@ -122,7 +122,7 @@ body.noneve #neve{display:none}
 .tg .b.off{opacity:.4;text-decoration:line-through;cursor:not-allowed}#r-voce{flex-wrap:wrap;justify-content:center}#r-voce .tg .b{font-size:clamp(14px,2.3vh,24px);padding:.7vh 1.1vw}
 /* ---- telefoni ---- */
 button,.b,.c{touch-action:manipulation}
-@media (max-width:760px) and (orientation:portrait){
+@media (max-width:1100px) and (orientation:portrait){
  html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
  header{flex-wrap:wrap;justify-content:center;gap:8px;padding:8px}
  header .logo{width:100%;justify-content:center;margin:0;font-size:24px!important}
@@ -130,8 +130,8 @@ button,.b,.c{touch-action:manipulation}
  main{flex:none;flex-direction:column;gap:10px;padding:8px}
  .pn{order:-1;width:auto;max-width:none;overflow:visible;padding:10px;gap:8px}
  #ball{width:130px;font-size:64px}#estrai{min-height:64px;flex:none}
- .board{flex:none;grid-template-rows:none;grid-auto-rows:34px;gap:3px;padding:5px}
- .c{font-size:4.4vw;border-radius:5px}
+ .board{flex:none;grid-template-rows:none;grid-auto-rows:clamp(34px,6.2vw,66px);gap:3px;padding:5px}
+ .c{font-size:clamp(16px,4.4vw,38px);border-radius:5px}
  .car{width:auto;min-width:0;overflow:visible}.pv{flex:none;overflow:auto}#prev .cd{zoom:.45}
  .mb{padding:10px}.mb .cd{zoom:.46}.mb input[type=number]{width:70px!important}.mb .da{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
  #ver{position:static;text-align:center;padding-bottom:6px}
@@ -144,6 +144,8 @@ button,.b,.c{touch-action:manipulation}
 @media (min-width:761px) and (min-height:901px){
  #ball{width:min(86%,23vh)}.pn{overflow-y:auto;overflow-x:hidden}
 }
+#estrai.wait{opacity:.55;filter:grayscale(.5);cursor:not-allowed} #premi button.dato::before{content:'✓ '} #cf{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:55} #cf[hidden]{display:none} #cf .mb{align-items:center;text-align:center;padding:3vh 4vw} #cf .rw{display:flex;gap:2vw;flex-wrap:wrap;justify-content:center} #cf .b{font-size:clamp(16px,3vh,28px);padding:1.4vh 2vw} #t-prec{font-size:clamp(10px,1.6vh,14px)}
+#prec:empty{display:none} #ver{font-size:10px;color:rgba(255,255,255,.4)} .sf{white-space:nowrap;gap:.8vw} #prec{background:rgba(0,0,0,.2);border-radius:1vh;padding:.6vh .6vw;scrollbar-color:#ffd54a transparent} .r2{column-gap:1.6vw} #b-nuova{background:#7a0f1c;color:#ffe9a8;border:.2vh solid #ffd54a} #premi button{background:rgba(255,255,255,.1);border-width:.3vh;color:#fff;font-size:clamp(13px,2.1vh,22px)} #premi button.dato{color:#5a3300} @media (max-width:1100px) and (min-width:761px) and (orientation:landscape){.logo{width:100%;justify-content:center;margin:0}header{justify-content:center}}
 @media (max-height:520px) and (orientation:landscape){
  header{gap:6px;padding:4px 8px}.logo{font-size:18px!important}
  .pn{overflow-y:auto;gap:5px;padding:6px}
@@ -183,8 +185,8 @@ button,.b,.c{touch-action:manipulation}
   <div class="conta" id="r-tg" hidden><b>Giro in corso:</b> <span class="tg" id="g-tg"><button class="b" data-az="giroT" data-v="1">1</button><button class="b" data-az="giroT" data-v="2">2</button><button class="b" data-az="giroT" data-v="3">3</button><button class="b" data-az="giroT" data-v="4">4</button><button class="b" data-az="giroT" data-v="5">5</button><button class="b" data-az="giroT" data-v="6">6</button></span></div>
   <button id="estrai" data-az="estrai">ESTRAI!</button>
   <div class="r2"><button class="b" data-az="annulla">↶ Annulla ultimo</button><button class="b" id="b-nuova" data-az="nuova">↻ Nuova partita</button></div>
-  <div class="tit" id="t-prec">Numeri precedenti</div><div id="prec"></div>
-  <div class="tit">Premi</div><div id="premi"></div>
+  <div class="tit" id="t-prec">Numeri precedenti — scorri di lato per vederli tutti</div><div id="prec"></div>
+  <div class="tit">Premi — tocca quando qualcuno vince</div><div id="premi"></div>
   <div class="r2"><button class="b" data-az="apriControlla">🔍 Controlla cartella</button><button class="b" id="b-mano" data-az="mano">✋ A mano</button></div>
  </div>
 </main>
@@ -219,6 +221,7 @@ button,.b,.c{touch-action:manipulation}
  </div>
  <div class="pv"><p id="pv-t">Anteprima</p><div id="prev"></div></div>
 </main>
+<div id="cf" hidden><div class="mb"><b id="cf-t" style="font-size:3vh;font-style:italic"></b><div class="rw"><button class="b big" data-az="cfSi">Sì, confermo</button><button class="b big" data-az="cfNo">No, annulla</button></div></div></div>
 <div id="mod" hidden><div class="mb"><b style="font-size:2.4vh;font-style:italic">🔍 Controlla una cartella</b>
  <div class="da">Cartella n° <input type="number" id="in-chk" min="1" max="1200" value="1" style="width:9vw"> <span id="w-g" hidden>Giro <input type="number" id="in-chk-g" min="1" max="6" value="1" style="width:6vw"></span> <button class="b big" style="font-size:2vh;padding:1vh 1.4vw" data-az="controlla">Controlla</button> <button class="b" data-az="chiudiControlla">Chiudi</button></div>
  <div id="chk-es" style="font-style:italic;font-weight:700;font-size:2.2vh"></div><div id="chk-c"></div></div></div>
@@ -226,7 +229,7 @@ button,.b,.c{touch-action:manipulation}
 <details open><summary>🎯 Giocare: il tabellone</summary>
 <p><b>ESTRAI!</b> Premi il bottone giallo: la pallina gira, poi esce un numero e una voce lo dice ad alta voce. Il numero diventa verde sul tabellone.</p>
 <p><b>🔁 Riascolta</b> ripete l’ultimo numero. <b>↶ Annulla ultimo</b> toglie l’ultimo numero uscito, se ti sei sbagliato.</p>
-<p><b>Ambo, Terno, Quaterna, Cinquina, Tombola</b>: quando qualcuno vince un premio, premi il suo bottone e diventa giallo, così non ti dimentichi chi ha già vinto.</p>
+<p><b>Ambo, Terno, Quaterna, Cinquina, Tombola</b>: quando qualcuno vince un premio, premi il suo bottone e rispondi «Sì, confermo»: diventa giallo, così non ti dimentichi chi ha già vinto. Se tocchi un premio per sbaglio, rispondi «No, annulla».</p>
 <p><b>🔍 Controlla cartella</b>: scrivi il numero scritto sulla cartella di chi dice di aver vinto, e l’app ti dice se è vero e che premio ha.</p>
 <p><b>✋ A mano</b>: se i numeri li estrai con il sacchetto vero, accendi questo bottone e tocca i numeri sul tabellone per segnarli.</p>
 <p><b>↻ Nuova partita</b> cancella i numeri per ricominciare. Ti chiede “Sicuro?”: premilo ancora per confermare.</p>
@@ -251,7 +254,7 @@ button,.b,.c{touch-action:manipulation}
 </details>
 <details><summary>♂♀🧒 Voce Uomo, Donna o Bambino</summary><p>Sul tabellone, accanto a <b>Voce</b>, scegli <b>♂ Uomo</b>, <b>♀ Donna</b> o <b>🧒 Bambino</b>. Puoi cambiarla anche durante la partita: cambia solo la voce dei numeri che escono dopo, mentre numeri già estratti, premi e giri restano come sono. La pagina si ricarica da sola; se eri a schermo intero, riattivalo.</p><p>Se una voce è sbiadita e barrata, non è ancora pronta: i numeri continuano a essere letti con la voce che avevi scelto.</p></details><details><summary>🔊 Non si sente nulla?</summary><p>Guarda la scritta in alto (<b>90/90 suoni</b>): se è verde, i suoni sono pronti. Controlla che il bottone <b>🔊 Audio</b> sia acceso, il cursore del volume non sia a zero e il telefono non sia in modalità silenziosa.</p><p>Se la scritta è rossa, ricarica la pagina. Se in Chrome non parte l’estrazione o non senti niente, spesso la colpa è di un’estensione del browser: prova con una finestra in incognito (Ctrl+Maiusc+N).</p></details><button class="b big" data-az="chiudiGuida">Ho capito, chiudi</button></div></div>
 <div id="stampa"></div>
-<div id="err" hidden></div><div id="ver">versione 11/12 · v20 pubblica</div>
+<div id="err" hidden></div><div id="ver">v22 pubblica</div>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -335,7 +338,7 @@ function voceSegna(){document.querySelectorAll('[data-az=voce]').forEach(b=>{con
   b.classList.toggle('on',v===VOCE);b.classList.toggle('off',no);b.title=no?'Voce '+NOMIV[v].toLowerCase()+' non ancora pronta':'Legge i numeri con la voce: '+NOMIV[v];});}
 const TBA={cartella:VCART+'/',nomi:{},buf:{},raw:{},ctx:null,src:null,corrente:null,timer:null};
 const MA='';
-function tbPill(c,t){try{const p=$('tb-suoni');p.className='pill '+c;p.title=t;let s=t;
+function tbPill(c,t){try{const p=$('tb-suoni');p.className='pill '+c;p.title=t;let s=t;if(c==='ok')s=s.replace(/ suoni( \(online\))?/,'');
  if(c==='ko'){const m=/Mancano[^:]*: ([\d, ]+)/.exec(t);if(m){const k=m[1].split(',').filter(x=>x.trim()).length;s='⚠️ Mancano '+k+' suoni';}else s=t.split(' · ')[0];}p.textContent=s;}catch(e){}}
 function tbCtx(){if(!TBA.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)TBA.ctx=new AC();}return TBA.ctx;}
 function tbSblocca(){try{const c=tbCtx();if(c&&c.state==='suspended')c.resume();}catch(e){}}
@@ -377,9 +380,10 @@ function voceControllo(){if(VOCE==='u')return;let k=0;
   const msg='La voce '+NOMIV[VOCE].toLowerCase()+' non è ancora pronta: uso la voce uomo.';let ok=false;
   try{localStorage.setItem('tombolaVoce','u');sessionStorage.setItem('tombolaAvviso',msg);ok=true;}catch(e){}
   if(ok)location.reload();else mostraErrore(msg);}
-async function tbSuoniInit(){voceSegna();
+let suoniPronti=false;
+async function tbSuoniInit(){voceSegna();statoEstrai();setTimeout(()=>{if(!suoniPronti){suoniPronti=true;statoEstrai();mostraErrore('I suoni ci mettono troppo: puoi giocare, ma la voce potrebbe non partire.');}},25000);
   try{const a=sessionStorage.getItem('tombolaAvviso');if(a){sessionStorage.removeItem('tombolaAvviso');mostraErrore(a);}}catch(e){}
-  await Promise.all([voceProbe(),tbSuoniCarica()]);voceControllo();}
+  try{await Promise.all([voceProbe(),tbSuoniCarica()]);voceControllo();}finally{suoniPronti=true;statoEstrai();}}
 function tbFerma(){if(TBA.timer){clearTimeout(TBA.timer);TBA.timer=null;}
   if(TBA.src){try{TBA.src.stop();}catch(e){}TBA.src=null;}
   if(TBA.corrente){try{TBA.corrente.pause();}catch(e){}TBA.corrente=null;}}
@@ -465,11 +469,11 @@ function controlla(){const n=parseInt($('in-chk').value,10),g=NUM()?parseInt($('
   $('chk-es').textContent=(NUM()?'Giro '+g+' · ':'')+(tot===15?'🎉 TOMBOLA!':(best>=2?'Miglior riga: '+nomi[best]+' · ':'Nessun premio per ora · ')+tot+'/15 numeri usciti');
   $('chk-c').innerHTML='<div class="pg p3 st-'+ST.stile+'" style="width:auto;margin:0">'+carta(n,E,g,NUM())+'</div>';},g);}
 /* ---- tabellone ---- */
-let celle=[],anim=false,timer=null,confN=null;
+let celle=[],anim=false,timer=null,confN=null,CF=null;
 function costruisci(){let h='';for(let i=1;i<=90;i++)h+='<div class="c" data-n="'+i+'">'+i+'</div>';const b=$('board');b.innerHTML=h;celle=[null].concat(Array.from(b.children));
  b.onclick=e=>{const n=+e.target.dataset.n;if(n)cella(n);};
  $('premi').innerHTML=PREMI.map(p=>'<button data-p="'+p+'">'+p+'</button>').join('');
- $('premi').onclick=e=>{const p=e.target.dataset.p;if(!p)return;ST.premi[p]=!ST.premi[p];salva();aggiorna();};
+ $('premi').onclick=e=>{const p=e.target.dataset.p;if(!p)return;CF=p;$('cf-t').textContent=ST.premi[p]?p+' è già segnato come vinto. Vuoi toglierlo?':'Confermi '+p+'?';$('cf').hidden=false;};
  $('ball').onclick=tbRiascolta;}
 function cella(n){const i=ST.estratti.indexOf(n);if(ST.mano){if(i>=0)ST.estratti.splice(i,1);else{ST.estratti.push(n);tbSuona(n);}salva();aggiorna();}else if(i>=0)tbSuona(n);}
 function rimasti(){const r=[];for(let i=1;i<=90;i++)if(ST.estratti.indexOf(i)<0)r.push(i);return r;}
@@ -478,33 +482,37 @@ function aggiorna(pop){const ult=ST.estratti[ST.estratti.length-1],set=new Set(S
  if(!anim)ball.textContent=ult||'—';
  if(pop){ball.classList.remove('pop');void ball.offsetWidth;ball.classList.add('pop');}
  $('conta').textContent=(NUM()?'GIRO '+ST.giro+' · ':'')+ST.estratti.length+' estratti · '+(90-ST.estratti.length)+' restano';
- const pr=ST.estratti.slice(-16,-1).reverse();$('prec').innerHTML=pr.map(n=>'<span class="mini">'+n+'</span>').join('');
+ const pr=ST.estratti.slice(0,-1).reverse();$('prec').innerHTML=pr.map(n=>'<span class="mini">'+n+'</span>').join('');
  $('t-prec').style.display=pr.length?'':'none';
  document.querySelectorAll('#premi button').forEach(b=>b.classList.toggle('dato',!!ST.premi[b.dataset.p]));
  $('b-mano').classList.toggle('on',ST.mano);gGiri();}
-function stato(t){try{$('ver').textContent='versione 11/12 · v20 pubblica · '+t;}catch(e){}}
+function stato(t){try{$('ver').textContent='v22 pubblica';}catch(e){}}
 let blocco=false;
-function estrai(){stato('clic ricevuto');if(blocco)return;const r=rimasti();if(!r.length){$('conta').textContent='Sono usciti tutti i 90 numeri!';return;}
+function statoEstrai(){const b=$('estrai');if(!b)return;const att=!suoniPronti||blocco;b.classList.toggle('wait',att);b.setAttribute('aria-disabled',att?'true':'false');
+ b.textContent=!suoniPronti?'Caricamento voce '+NOMIV[VOCE]+'…':blocco?'Estrazione in corso…':'ESTRAI!';}
+function estrai(){stato('clic ricevuto');if(blocco||!suoniPronti)return;const r=rimasti();if(!r.length){$('conta').textContent='Sono usciti tutti i 90 numeri!';return;}
  tbFerma();let k=Math.floor(Math.random()*r.length);if(!(k>=0&&k<r.length))k=0;const n=r[k],ball=$('ball');
- blocco=true;anim=true;let rv=false,tk=0;ST.estratti.push(n);salva();ball.classList.add('rotola');
+ blocco=true;statoEstrai();anim=true;let rv=false,tk=0;ST.estratti.push(n);salva();ball.classList.add('rotola');ball.textContent='…';
+ const libera=()=>{blocco=false;statoEstrai();};
  const rivela=()=>{if(rv)return;rv=true;if(timer){clearInterval(timer);timer=null;}anim=false;ball.classList.remove('rotola');
-  try{aggiorna(true);}catch(e){mostraErrore(e.message);}stato('estratto '+n);tbSuona(n);};
- timer=setInterval(()=>{try{ball.textContent=r[Math.floor(Math.random()*r.length)]||'';}catch(e){}if(++tk>=14)rivela();},70);
- setTimeout(rivela,1150);setTimeout(()=>{blocco=false;},1300);}
+  try{aggiorna(true);}catch(e){mostraErrore(e.message);}stato('estratto '+n);tbSuona(n);
+  const b=TBA.buf[n],d=ST.audio?(b?Math.min(6000,b.duration*1000+300):2500):0;setTimeout(libera,150+d);};
+ timer=setInterval(()=>{if(++tk>=14)rivela();},70);
+ setTimeout(rivela,1150);setTimeout(()=>{if(!rv)rivela();},1300);}
 function annulla(){if(anim)return;tbFerma();ST.estratti.pop();salva();aggiorna();}
 function nuova(){const b=$('b-nuova');if(confN){clearTimeout(confN);confN=null;b.textContent='↻ Nuova partita';tbFerma();ST.estratti=[];ST.premi={};salva();aggiorna();return;}
  b.textContent='Sicuro? Clic ancora';confN=setTimeout(()=>{confN=null;b.textContent='↻ Nuova partita';},3000);}
 function mano(){ST.mano=!ST.mano;aggiorna();}
 /* ---- comandi ---- */
 function vista(v){$('v-tab').hidden=v!=='tab';$('v-car').hidden=v!=='car';$('b-tab').classList.toggle('on',v==='tab');$('b-car').classList.toggle('on',v==='car');if(v==='car')ctrl();}
-function tema(t){ST.tema=t;document.body.dataset.tema=t;document.querySelectorAll('.sf i').forEach((e,i)=>e.classList.toggle('on',['rosso','celeste','grigio'][i]===t));salva();}
+function tema(t){ST.tema=t;document.body.dataset.tema=t;document.querySelectorAll('.sf i').forEach((e,i)=>{e.classList.toggle('on',['rosso','celeste','grigio'][i]===t);e.title='Sfondo '+['rosso','celeste','grigio'][i];});salva();}
 function neve(){ST.neve=!ST.neve;document.body.classList.toggle('noneve',!ST.neve);$('b-neve').classList.toggle('on',ST.neve);salva();}
 function audio(){ST.audio=!ST.audio;if(!ST.audio)tbFerma();$('b-audio').classList.toggle('on',ST.audio);salva();}
 function pieno(){if(document.fullscreenElement){document.exitFullscreen();}else{const e=document.documentElement;(e.requestFullscreen?e.requestFullscreen({navigationUI:'hide'}):Promise.reject()).catch(()=>{});}}
 document.addEventListener('fullscreenchange',()=>{$('b-pieno').innerHTML=document.fullscreenElement?'⮌<span class="tx"> Esci</span>':'⛶<span class="tx"> Schermo intero</span>';});
 document.addEventListener('keydown',e=>{const tag=(e.target.tagName||'').toLowerCase(),scrive=tag==='input'||tag==='select';
  if(e.key==='F11'){e.preventDefault();pieno();return;}
- if(e.key==='Escape'){$('gd').hidden=true;$('mod').hidden=true;return;}
+ if(e.key==='Escape'){$('gd').hidden=true;$('mod').hidden=true;$('cf').hidden=true;CF=null;return;}
  if(scrive)return;
  
  if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey){pieno();}
@@ -515,7 +523,7 @@ document.querySelectorAll('#g-pf .b,#g-pf2 .b').forEach(b=>b.onclick=()=>{ST.pf=
 $('sel').onchange=()=>{const n=ST.lotto,k=+$('sel').value;ST.da=(k-1)*n+1;ST.a=Math.min(TOT,k*n);ctrl();};
 ['in-da','in-a'].forEach(id=>$(id).onchange=()=>{ST.lotto=0;ST.da=parseInt($('in-da').value,10)||1;ST.a=parseInt($('in-a').value,10)||1;ctrl();});
 /* ---- azioni dei pulsanti (nessun gestore inline: funziona anche dove il browser o un'estensione li blocca) ---- */
-const AZ={vista:e=>vista(e.dataset.v),tema:e=>tema(e.dataset.v),neve:neve,audio:audio,pieno:pieno,tbRiascolta:tbRiascolta,estrai:estrai,annulla:annulla,nuova:nuova,apriControlla:apriControlla,mano:mano,stampa:stampa,scarica:scarica,verifica:verifica,controlla:controlla,chiudiControlla:chiudiControlla,guida:()=>{$('gd').hidden=false;},chiudiGuida:()=>{$('gd').hidden=true;},voce:e=>setVoce(e.dataset.v),modo:e=>setModo(e.dataset.v),giroS:e=>{ST.gs=+e.dataset.v;ctrl();},giroT:e=>cambiaGiro(+e.dataset.v),stampaAv:stampaAv,scaricaAv:scaricaAv};
+const AZ={vista:e=>vista(e.dataset.v),tema:e=>tema(e.dataset.v),neve:neve,audio:audio,pieno:pieno,tbRiascolta:tbRiascolta,estrai:estrai,annulla:annulla,nuova:nuova,apriControlla:apriControlla,mano:mano,stampa:stampa,scarica:scarica,verifica:verifica,controlla:controlla,chiudiControlla:chiudiControlla,guida:()=>{$('gd').hidden=false;},chiudiGuida:()=>{$('gd').hidden=true;},voce:e=>setVoce(e.dataset.v),cfSi:()=>{if(CF){ST.premi[CF]=!ST.premi[CF];salva();aggiorna();}CF=null;$('cf').hidden=true;},cfNo:()=>{CF=null;$('cf').hidden=true;},modo:e=>setModo(e.dataset.v),giroS:e=>{ST.gs=+e.dataset.v;ctrl();},giroT:e=>cambiaGiro(+e.dataset.v),stampaAv:stampaAv,scaricaAv:scaricaAv};
 function esegui(t){const f=AZ[t.dataset.az];if(f){try{f(t);}catch(e){mostraErrore(e.message);}}}
 ['pointerdown','click'].forEach(tp=>window.addEventListener(tp,ev=>{tbSblocca();const t=ev.target&&ev.target.closest&&ev.target.closest('[data-az]');if(!t)return;
  if(tp==='pointerdown'){if(ev.button>0||ev.pointerType!=='mouse')return;t.dataset.pd='1';setTimeout(()=>{delete t.dataset.pd;},600);esegui(t);}else if(t.dataset.pd){delete t.dataset.pd;}else esegui(t);},true));
