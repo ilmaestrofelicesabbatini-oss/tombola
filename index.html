@@ -145,7 +145,7 @@ button,.b,.c{touch-action:manipulation}
  #ball{width:min(86%,23vh)}.pn{overflow-y:auto;overflow-x:hidden}
 }
 #estrai.wait{opacity:.55;filter:grayscale(.5);cursor:not-allowed} #premi button.dato::before{content:'✓ '} #cf{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:55} #cf[hidden]{display:none} #cf .mb{align-items:center;text-align:center;padding:3vh 4vw} #cf .rw{display:flex;gap:2vw;flex-wrap:wrap;justify-content:center} #cf .b{font-size:clamp(16px,3vh,28px);padding:1.4vh 2vw} #t-prec{font-size:clamp(10px,1.6vh,14px)}
-#prec:empty{display:none} #ver{font-size:10px;color:rgba(255,255,255,.4)} .sf{white-space:nowrap;gap:.8vw} #prec{background:rgba(0,0,0,.2);border-radius:1vh;padding:.6vh .6vw;scrollbar-color:#ffd54a transparent} .r2{column-gap:1.6vw} #b-nuova{background:#7a0f1c;color:#ffe9a8;border:.2vh solid #ffd54a} #premi button{background:rgba(255,255,255,.1);border-width:.3vh;color:#fff;font-size:clamp(13px,2.1vh,22px)} #premi button.dato{color:#5a3300} @media (max-width:1100px) and (min-width:761px) and (orientation:landscape){.logo{width:100%;justify-content:center;margin:0}header{justify-content:center}}
+#prec:empty{display:none} .gv{display:block;margin:1.4vh 0;padding:1.2vh 1vw;text-align:center;background:linear-gradient(#ffe58a,#f5b82e);color:#5a0f1c;font:italic 700 clamp(16px,2.6vh,26px) Georgia,'DejaVu Serif',serif;border-radius:1.2vh;text-decoration:none;box-shadow:0 .4vh 1vh rgba(0,0,0,.3)} #ver{font-size:10px;color:rgba(255,255,255,.4)} .sf{white-space:nowrap;gap:.8vw} #prec{background:rgba(0,0,0,.2);border-radius:1vh;padding:.6vh .6vw;scrollbar-color:#ffd54a transparent} .r2{column-gap:1.6vw} #b-nuova{background:#7a0f1c;color:#ffe9a8;border:.2vh solid #ffd54a} #premi button{background:rgba(255,255,255,.1);border-width:.3vh;color:#fff;font-size:clamp(13px,2.1vh,22px)} #premi button.dato{color:#5a3300} @media (max-width:1100px) and (min-width:761px) and (orientation:landscape){.logo{width:100%;justify-content:center;margin:0}header{justify-content:center}}
 @media (max-height:520px) and (orientation:landscape){
  header{gap:6px;padding:4px 8px}.logo{font-size:18px!important}
  .pn{overflow-y:auto;gap:5px;padding:6px}
@@ -226,6 +226,7 @@ button,.b,.c{touch-action:manipulation}
  <div class="da">Cartella n° <input type="number" id="in-chk" min="1" max="1200" value="1" style="width:9vw"> <span id="w-g" hidden>Giro <input type="number" id="in-chk-g" min="1" max="6" value="1" style="width:6vw"></span> <button class="b big" style="font-size:2vh;padding:1vh 1.4vw" data-az="controlla">Controlla</button> <button class="b" data-az="chiudiControlla">Chiudi</button></div>
  <div id="chk-es" style="font-style:italic;font-weight:700;font-size:2.2vh"></div><div id="chk-c"></div></div></div>
 <div id="gd" hidden><div class="gb"><div class="gx"><h2>❓ Come si usa la Tombola</h2><button class="b big" data-az="chiudiGuida">✕ Chiudi guida</button></div>
+<a class="gv" href="https://youtu.be/x6nqzuejv9Y" target="_blank" rel="noopener" onclick="try{conta('guarda_video')}catch(e){}">▶ Guarda il video tutorial (3 minuti)</a>
 <details open><summary>🎯 Giocare: il tabellone</summary>
 <p><b>ESTRAI!</b> Premi il bottone giallo: la pallina gira, poi esce un numero e una voce lo dice ad alta voce. Il numero diventa verde sul tabellone.</p>
 <p><b>🔁 Riascolta</b> ripete l’ultimo numero. <b>↶ Annulla ultimo</b> toglie l’ultimo numero uscito, se ti sei sbagliato.</p>
@@ -254,7 +255,7 @@ button,.b,.c{touch-action:manipulation}
 </details>
 <details><summary>♂♀🧒 Voce Uomo, Donna o Bambino</summary><p>Sul tabellone, accanto a <b>Voce</b>, scegli <b>♂ Uomo</b>, <b>♀ Donna</b> o <b>🧒 Bambino</b>. Puoi cambiarla anche durante la partita: cambia solo la voce dei numeri che escono dopo, mentre numeri già estratti, premi e giri restano come sono. La pagina si ricarica da sola; se eri a schermo intero, riattivalo.</p><p>Se una voce è sbiadita e barrata, non è ancora pronta: i numeri continuano a essere letti con la voce che avevi scelto.</p></details><details><summary>🔊 Non si sente nulla?</summary><p>Guarda la scritta in alto (<b>90/90 suoni</b>): se è verde, i suoni sono pronti. Controlla che il bottone <b>🔊 Audio</b> sia acceso, il cursore del volume non sia a zero e il telefono non sia in modalità silenziosa.</p><p>Se la scritta è rossa, ricarica la pagina. Se in Chrome non parte l’estrazione o non senti niente, spesso la colpa è di un’estensione del browser: prova con una finestra in incognito (Ctrl+Maiusc+N).</p></details><button class="b big" data-az="chiudiGuida">Ho capito, chiudi</button></div></div>
 <div id="stampa"></div>
-<div id="err" hidden></div><div id="ver">v22 pubblica</div>
+<div id="err" hidden></div><div id="ver">v24 pubblica</div>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -333,7 +334,7 @@ const VOK={u:true,d:null,b:null}; /* true = pronta, false = non pronta, null = n
 /* cambiare voce ricarica la pagina (la partita resta nel browser): cosi' le voci non si mescolano mai */
 function setVoce(v){if(v===VOCE||!CARTELLE.hasOwnProperty(v))return;
  if(VOK[v]===false){mostraErrore('La voce '+NOMIV[v].toLowerCase()+' non è ancora pronta: resta la voce '+NOMIV[VOCE].toLowerCase()+'.');return;}
- try{localStorage.setItem('tombolaVoce',v);}catch(e){mostraErrore('Il browser non mi lascia ricordare la voce scelta.');return;}location.reload();}
+ try{localStorage.setItem('tombolaVoce',v);}catch(e){mostraErrore('Il browser non mi lascia ricordare la voce scelta.');return;}try{sessionStorage.setItem('gcVoce',v);}catch(e){}location.reload();}
 function voceSegna(){document.querySelectorAll('[data-az=voce]').forEach(b=>{const v=b.dataset.v,no=VOK[v]===false;
   b.classList.toggle('on',v===VOCE);b.classList.toggle('off',no);b.title=no?'Voce '+NOMIV[v].toLowerCase()+' non ancora pronta':'Legge i numeri con la voce: '+NOMIV[v];});}
 const TBA={cartella:VCART+'/',nomi:{},buf:{},raw:{},ctx:null,src:null,corrente:null,timer:null};
@@ -432,12 +433,12 @@ function ctrl(){
  const q=ST.a-ST.da+1;$('info').textContent=(q>0?q:0)+' cartelle (dalla '+ST.da+' alla '+ST.a+') · '+(q>0?Math.ceil(q/ST.pf):0)+' fogli A4';
  gGiri();av();salva();anteprima();}
 function anteprima(){if(!(ST.da>=1&&ST.a<=TOT&&ST.da<=ST.a))return;const f=Math.min(ST.a,ST.da+ST.pf-1),g=GS();genera(()=>{$('prev').innerHTML=pagine(ST.da,f,g,NUM());$('pv-t').textContent='Anteprima: il primo foglio ('+(f-ST.da+1)+(f>ST.da?' cartelle':' cartella')+')'+(NUM()?' del giro '+g:'')+' dell’intervallo';},g);}
-function stampa(){const p=leggi();if(!p)return;const g=GS();genera(()=>{$('stampa').innerHTML=pagine(p.da,p.a,g,NUM());setTimeout(()=>window.print(),200);},g);}
+function stampa(){const p=leggi();if(!p)return;conta('stampa_cartelle');const g=GS();genera(()=>{$('stampa').innerHTML=pagine(p.da,p.a,g,NUM());setTimeout(()=>window.print(),200);},g);}
 const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 function salvaDoc(doc,nome){const b=new Blob([doc],{type:'text/html'}),l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=nome;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(l.href),4000);
  $('msg').className='';$('msg').textContent='File salvato: aprilo e stampa dal browser.';}
 const docu=(t,rif,corpo)=>'<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>'+esc(t)+'</title><style>'+CARTE_CSS+'@page{size:A4;margin:8mm}body{margin:0}.rif{font:15px Georgia,serif;background:#eee;padding:8px 12px;margin-bottom:8px}@media print{.rif{display:none}}</style></head><body>'+(rif?'<div class="rif">'+rif+'</div>':'')+$('defs').outerHTML+corpo+'</body></html>';
-function scarica(){const p=leggi();if(!p)return;const g=GS();genera(()=>{salvaDoc(docu('Cartelle Tombola '+p.da+'-'+p.a,'',pagine(p.da,p.a,g,NUM())),'Cartelle_Tombola'+(NUM()?'_giro'+g:'')+'_'+p.da+'-'+p.a+'.html');},g);}
+function scarica(){const p=leggi();if(!p)return;conta('salva_cartelle');const g=GS();genera(()=>{salvaDoc(docu('Cartelle Tombola '+p.da+'-'+p.a,'',pagine(p.da,p.a,g,NUM())),'Cartelle_Tombola'+(NUM()?'_giro'+g:'')+'_'+p.da+'-'+p.a+'.html');},g);}
 function verifica(){generaG([1,2,3,4,5,6],()=>{const all=new Set();let tot=0,buone=0,ns=0;
  for(let g=1;g<=6;g++)TBCS[semeG(g)].serie.forEach(sr=>{ns++;sr.forEach(c=>{all.add(c.join(','));tot++;});const t=[].concat(...sr).filter(x=>x).sort((a,b)=>a-b);if(t.length===90&&t.every((x,i)=>x===i+1))buone++;});
  const m=$('msg'),ok=all.size===tot&&buone===ns;m.className=ok?'':'ko';m.textContent=(ok?'✔ ':'⚠️ ')+all.size+' cartelle su '+tot+' tutte diverse (6 giri × 1200) · '+buone+'/'+ns+' serie complete (numeri 1–90 una volta per serie).';});}
@@ -449,8 +450,8 @@ function av(){const v=id=>$(id).value,A={classe:v('av-c').trim(),alu:parseInt(v(
 function avInit(){const A=ST.av||{};$('av-c').value=A.classe||'';$('av-a').value=A.alu||25;$('av-g').value=A.giri||1;$('av-s').value=A.scorta||0;$('av-d').value=A.da||1;['av-c','av-a','av-g','av-s','av-d'].forEach(id=>$(id).addEventListener('input',av));av();}
 const avGiri=a=>Array.from({length:a.giri},(_,i)=>i+1);
 function avHtml(a){let h='';for(let g=1;g<=a.giri;g++)h+=pagine(a.da,a.da+a.q-1,g,a.giri>1);return h;}
-function stampaAv(){const a=av();if(!a)return;if(a.giri>1)setModo('g');generaG(avGiri(a),()=>{$('stampa').innerHTML=avHtml(a);const t=document.title;if(a.classe)document.title=a.classe;setTimeout(()=>{window.print();document.title=t;},200);});}
-function scaricaAv(){const a=av();if(!a)return;if(a.giri>1)setModo('g');generaG(avGiri(a),()=>{const t=a.classe||'Tombola',r=avGiri(a).map(g=>'Giro '+g+': cartelle '+a.da+'–'+(a.da+a.q-1)).join(' · ');
+function stampaAv(){const a=av();if(!a)return;conta('stampa_classe');if(a.giri>1)setModo('g');generaG(avGiri(a),()=>{$('stampa').innerHTML=avHtml(a);const t=document.title;if(a.classe)document.title=a.classe;setTimeout(()=>{window.print();document.title=t;},200);});}
+function scaricaAv(){const a=av();if(!a)return;conta('salva_classe');if(a.giri>1)setModo('g');generaG(avGiri(a),()=>{const t=a.classe||'Tombola',r=avGiri(a).map(g=>'Giro '+g+': cartelle '+a.da+'–'+(a.da+a.q-1)).join(' · ');
  salvaDoc(docu(t,'<b>'+esc(t)+'</b> · '+a.alu+' alunni'+(a.scorta?' + '+a.scorta+' di scorta':'')+' · '+a.giri+(a.giri>1?' giri':' giro')+'<br>'+r+' · '+a.giri*Math.ceil(a.q/ST.pf)+' fogli A4 · '+({rosso:'rosso',celestino:'celestino',grigio:'grigio',bn:'bianco e nero'}[ST.stile]||''),avHtml(a)),'Tombola_'+t.replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,'_')+'_'+a.giri+(a.giri>1?'giri':'giro')+'_'+a.alu+'alunni.html');});}
 /* ---- modalità e giri ---- */
 function gGiri(){const g=ST.modo==='g';document.querySelectorAll('#g-modo .b,#g-modo2 .b').forEach(b=>b.classList.toggle('on',b.dataset.v===ST.modo));$('r-giro').hidden=!g;$('r-tg').hidden=!g;
@@ -458,11 +459,11 @@ function gGiri(){const g=ST.modo==='g';document.querySelectorAll('#g-modo .b,#g-
 function cambiaGiro(g){if(anim||g===ST.giro)return;ST.giri[ST.giro]={e:ST.estratti,p:ST.premi};ST.giro=g;const x=ST.giri[g]||{e:[],p:{}};ST.estratti=x.e;ST.premi=x.p;tbFerma();salva();aggiorna();}
 function setModo(m){if(m==='n'&&anim)return;ST.modo=m;if(m==='n')cambiaGiro(1);ctrl();aggiorna();}
 /* ---- controlla cartella ---- */
-function apriControlla(){$('w-g').hidden=!NUM();$('in-chk-g').value=ST.giro;$('mod').hidden=false;controlla();}
+function apriControlla(){GC.chk=false;$('w-g').hidden=!NUM();$('in-chk-g').value=ST.giro;$('mod').hidden=false;controlla();}
 function chiudiControlla(){$('mod').hidden=true;}
 function controlla(){const n=parseInt($('in-chk').value,10),g=NUM()?parseInt($('in-chk-g').value,10):1;
  if(!(n>=1&&n<=TOT)){$('chk-es').textContent='Inserisci un numero da 1 a 1200.';$('chk-c').innerHTML='';return;}
- if(!(g>=1&&g<=6)){$('chk-es').textContent='Il giro va da 1 a 6.';$('chk-c').innerHTML='';return;}
+ if(!(g>=1&&g<=6)){$('chk-es').textContent='Il giro va da 1 a 6.';$('chk-c').innerHTML='';return;}if(!GC.chk){GC.chk=true;conta('controlla_cartella');}
  genera(()=>{const c=TBCS[semeG(g)].serie[Math.floor((n-1)/6)][(n-1)%6],E=g===ST.giro?ST.estratti:((ST.giri[g]&&ST.giri[g].e)||[]);let best=0,tot=0;
   for(let r=0;r<3;r++){let k=0;for(let i=0;i<9;i++){const v=c[r*9+i];if(v&&E.indexOf(v)>=0)k++;}tot+=k;if(k>best)best=k;}
   const nomi={2:'Ambo',3:'Terno',4:'Quaterna',5:'Cinquina'};
@@ -486,23 +487,39 @@ function aggiorna(pop){const ult=ST.estratti[ST.estratti.length-1],set=new Set(S
  $('t-prec').style.display=pr.length?'':'none';
  document.querySelectorAll('#premi button').forEach(b=>b.classList.toggle('dato',!!ST.premi[b.dataset.p]));
  $('b-mano').classList.toggle('on',ST.mano);gGiri();}
-function stato(t){try{$('ver').textContent='v22 pubblica';}catch(e){}}
+function stato(t){try{$('ver').textContent='v24 pubblica';}catch(e){}}
 let blocco=false;
 function statoEstrai(){const b=$('estrai');if(!b)return;const att=!suoniPronti||blocco;b.classList.toggle('wait',att);b.setAttribute('aria-disabled',att?'true':'false');
  b.textContent=!suoniPronti?'Caricamento voce '+NOMIV[VOCE]+'…':blocco?'Estrazione in corso…':'ESTRAI!';}
 function estrai(){stato('clic ricevuto');if(blocco||!suoniPronti)return;const r=rimasti();if(!r.length){$('conta').textContent='Sono usciti tutti i 90 numeri!';return;}
- tbFerma();let k=Math.floor(Math.random()*r.length);if(!(k>=0&&k<r.length))k=0;const n=r[k],ball=$('ball');
+ contaUna('prima_estrazione');tbFerma();let k=Math.floor(Math.random()*r.length);if(!(k>=0&&k<r.length))k=0;const n=r[k],ball=$('ball');
  blocco=true;statoEstrai();anim=true;let rv=false,tk=0;ST.estratti.push(n);salva();ball.classList.add('rotola');ball.textContent='…';
  const libera=()=>{blocco=false;statoEstrai();};
  const rivela=()=>{if(rv)return;rv=true;if(timer){clearInterval(timer);timer=null;}anim=false;ball.classList.remove('rotola');
-  try{aggiorna(true);}catch(e){mostraErrore(e.message);}stato('estratto '+n);tbSuona(n);
+  try{aggiorna(true);}catch(e){mostraErrore(e.message);}stato('estratto '+n);tbSuona(n);gcTraguardo();
   const b=TBA.buf[n],d=ST.audio?(b?Math.min(6000,b.duration*1000+300):2500):0;setTimeout(libera,150+d);};
  timer=setInterval(()=>{if(++tk>=14)rivela();},70);
  setTimeout(rivela,1150);setTimeout(()=>{if(!rv)rivela();},1300);}
 function annulla(){if(anim)return;tbFerma();ST.estratti.pop();salva();aggiorna();}
-function nuova(){const b=$('b-nuova');if(confN){clearTimeout(confN);confN=null;b.textContent='↻ Nuova partita';tbFerma();ST.estratti=[];ST.premi={};salva();aggiorna();return;}
+function nuova(){const b=$('b-nuova');if(confN){clearTimeout(confN);confN=null;b.textContent='↻ Nuova partita';tbFerma();ST.estratti=[];ST.premi={};GC.mil={};salva();aggiorna();return;}
  b.textContent='Sicuro? Clic ancora';confN=setTimeout(()=>{confN=null;b.textContent='↻ Nuova partita';},3000);}
 function mano(){ST.mano=!ST.mano;aggiorna();}
+/* ===== CONTATORE ANONIMO (GoatCounter) =====
+   Serve solo a contare quante volte la tombola viene aperta e usata. Niente cookie, niente dati personali.
+   Se il contatore non carica (bloccato o offline) la tombola funziona lo stesso, senza nessun messaggio.
+   Per toglierlo: cancella questo blocco, le righe «conta(...)», «contaUna(...)», «gcTraguardo()» e «gcAvvia()». */
+const GC_CODICE='ilmaestrofelice'; /* <-- UNICA RIGA DA MODIFICARE: il codice del tuo GoatCounter, per esempio tombola-felice */
+const GC={coda:[],pronto:false,mil:{},chk:false};
+function conta(nome,titolo){try{if(GC.pronto&&window.goatcounter&&goatcounter.count)goatcounter.count({path:nome,title:titolo||nome,event:true});else if(GC.coda.length<30)GC.coda.push([nome,titolo]);}catch(e){}}
+function contaUna(nome){try{const k='gc_'+nome;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){if(GC['u_'+nome])return;GC['u_'+nome]=1;}conta(nome);}catch(e){}}
+function gcTraguardo(){try{const g=ST.giro||1,n=ST.estratti.length;[10,30,60,90].forEach(q=>{if(n>=q&&(GC.mil[g]||0)<q){GC.mil[g]=q;conta('estratti_'+q);}});}catch(e){}}
+function gcAvvia(){try{if(!/^https?:$/.test(location.protocol)||!/^[a-z0-9-]{2,40}$/.test(GC_CODICE))return;
+ conta('apertura_tombola');
+ try{const v=sessionStorage.getItem('gcVoce');if(v){sessionStorage.removeItem('gcVoce');conta('cambio_voce_'+v);}}catch(e){}
+ const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://'+GC_CODICE+'.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';
+ s.onload=()=>{try{GC.pronto=true;while(GC.coda.length){const x=GC.coda.shift();conta(x[0],x[1]);}}catch(e){}};
+ s.onerror=()=>{GC.coda.length=0;};document.head.appendChild(s);}catch(e){}}
+/* ===== fine contatore ===== */
 /* ---- comandi ---- */
 function vista(v){$('v-tab').hidden=v!=='tab';$('v-car').hidden=v!=='car';$('b-tab').classList.toggle('on',v==='tab');$('b-car').classList.toggle('on',v==='car');if(v==='car')ctrl();}
 function tema(t){ST.tema=t;document.body.dataset.tema=t;document.querySelectorAll('.sf i').forEach((e,i)=>{e.classList.toggle('on',['rosso','celeste','grigio'][i]===t);e.title='Sfondo '+['rosso','celeste','grigio'][i];});salva();}
@@ -537,6 +554,7 @@ passo('tabellone',costruisci);
 passo('aspetto',()=>{tema(ST.tema);document.body.classList.toggle('noneve',!ST.neve);$('b-neve').classList.toggle('on',ST.neve);$('b-audio').classList.toggle('on',ST.audio);});
 passo('numeri',aggiorna);
 passo('suoni',tbSuoniInit);
+try{gcAvvia();}catch(e){}
 passo('avanzate',avInit);
 passo('guida',()=>{const b=$('b-giri'),t=$('tip'),m=()=>{t.hidden=false;},h=()=>{t.hidden=true;};b.addEventListener('mouseenter',m);b.addEventListener('mouseleave',h);b.addEventListener('focus',m);b.addEventListener('blur',h);});
 stato('avvio ok');
