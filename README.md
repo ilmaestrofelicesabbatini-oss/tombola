@@ -1,7 +1,7 @@
 # 🎄 Tombola di Natale
 
 Una tombola online gratuita, pensata da un insegnante di scuola primaria e messa a disposizione di chiunque voglia usarla in classe, ma non solo, in questo periodo.
-
+▶ [Guarda il video tutorial (3 minuti)](https://youtu.be/x6nqzuejv9Y)
 **👉 Gioca subito:** https://ilmaestrofelicesabbatini-oss.github.io/tombola/
 
 Si apre dal browser, senza installare nulla. Chiunque può utilizzarla da qualsiasi dispositivo, fisso o mobile, a prescindere dal sistema operativo: computer, LIM, tablet o smartphone.
